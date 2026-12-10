@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Bosco Vivo Salza Irpina APS · Le radici del territorio irpino</title>
+<meta name="description" content="Bosco Vivo Salza Irpina APS: associazione di promozione sociale che valorizza, tutela e promuove il territorio irpino con eventi, cultura, tradizioni, enogastronomia e volontariato.">
+<meta name="theme-color" content="#1d4a30">
+<link rel="canonical" href="https://boscovivosalzairpina.it/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Bosco Vivo Salza Irpina APS">
+<meta property="og:description" content="Valorizziamo, tuteliamo e promuoviamo il territorio irpino, insieme.">
+<meta property="og:url" content="https://boscovivosalzairpina.it/">
+<meta property="og:image" content="https://boscovivosalzairpina.it/assets/img/favicon-192.png">
+<link rel="icon" href="assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css?v=20261210g">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "name": "Bosco Vivo Salza Irpina APS",
+  "url": "https://boscovivosalzairpina.it/",
+  "logo": "https://boscovivosalzairpina.it/assets/img/favicon-192.png",
+  "email": "info@boscovivosalzairpina.it",
+  "taxID": "92125720646",
+  "identifier": "RUNTS repertorio 177710",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Via Banda di Luccaro 16",
+    "postalCode": "83050",
+    "addressLocality": "Salza Irpina",
+    "addressRegion": "AV",
+    "addressCountry": "IT"
+  }
+}
+</script>
+</head>
+<body data-season="estate">
+
+<a class="skip" href="#main">Vai al contenuto</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="#top" class="brand" aria-label="Bosco Vivo, torna all'inizio">
+      <img src="assets/img/logo-96.webp" width="44" height="44" alt="">
+      <span class="brand__txt"><strong>Bosco Vivo</strong><small>Salza Irpina APS</small></span>
+    </a>
+    <nav class="nav__links" id="menu" aria-label="Menu principale">
+      <a href="#chi-siamo">Chi siamo</a>
+      <a href="#attivita">Attività</a>
+      <a href="#territorio">Territorio</a>
+      <a href="#eventi">Eventi</a>
+      <a href="#partecipa">Partecipa</a>
+      <a href="#contatti">Contatti</a>
+      <a href="https://gestione.boscovivosalzairpina.it" class="btn btn--sm btn--ghost nav__soci">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-8 2-8 5v1h16v-1c0-3-4-5-8-5Z"/></svg>
+        Area soci
+      </a>
+    </nav>
+    <button class="nav__burger" id="burger" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero__sky"></div>
+  <div class="hero__sun" data-depth="0.05"></div>
+  <svg class="hero__layer l1" data-depth="0.12" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 260 C 180 140 300 120 460 190 S 760 90 940 160 S 1260 80 1440 170 V400 H0Z"/></svg>
+  <svg class="hero__layer l2" data-depth="0.22" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 300 C 220 220 380 250 560 270 S 900 190 1100 240 S 1340 230 1440 220 V400 H0Z"/></svg>
+  <svg class="hero__layer l3" data-depth="0.35" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 330 C 260 290 520 320 760 300 S 1200 280 1440 300 V400 H0Z"/>
+    <g class="trees">
+      <path d="M120 312 l16 -48 l16 48z M250 318 l12 -36 l12 36z M1180 300 l18 -54 l18 54z M1290 306 l13 -40 l13 40z M1360 302 l10 -30 l10 30z"/>
+    </g>
+  </svg>
+  <canvas class="hero__leaves" id="leaves" aria-hidden="true"></canvas>
+
+  <div class="hero__content">
+    <p class="eyebrow reveal">Associazione di Promozione Sociale · Salza Irpina (AV)</p>
+    <h1 class="hero__title reveal">
+      <span>Le radici</span>
+      <span>di un paese,</span>
+      <span class="accent">la linfa di una comunità.</span>
+    </h1>
+    <p class="hero__lead reveal">Bosco Vivo valorizza, tutela e promuove il territorio irpino: le sue tradizioni, i suoi sapori, la sua storia e le persone che lo rendono vivo.</p>
+    <div class="hero__cta reveal">
+      <a href="#partecipa" class="btn btn--primary">Unisciti a noi</a>
+      <a href="#attivita" class="btn btn--light">Cosa facciamo</a>
+    </div>
+    <div class="seasons reveal" role="radiogroup" aria-label="Cambia stagione del bosco">
+      <span class="seasons__label">Il bosco in</span>
+      <button role="radio" data-s="primavera" aria-checked="false">🌸 Primavera</button>
+      <button role="radio" data-s="estate" aria-checked="true">🌿 Estate</button>
+      <button role="radio" data-s="autunno" aria-checked="false">🍂 Autunno</button>
+      <button role="radio" data-s="inverno" aria-checked="false">❄️ Inverno</button>
+    </div>
+  </div>
+  <a href="#chi-siamo" class="hero__scroll" aria-label="Scorri giù"><span></span></a>
+</section>
+
+<!-- ============ CHI SIAMO ============ -->
+<section class="section about" id="chi-siamo">
+  <div class="wrap grid-2">
+    <div>
+      <p class="eyebrow reveal">Chi siamo</p>
+      <h2 class="reveal">Un'associazione nata per <em>far crescere</em> Salza e l'Irpinia.</h2>
+      <p class="reveal">Bosco Vivo Salza Irpina è un'associazione di promozione sociale, senza scopo di lucro, apartitica e aconfessionale. Lavoriamo per lo sviluppo sostenibile del territorio irpino e per conservare e far conoscere la sua identità storica, culturale, ambientale ed enogastronomica.</p>
+      <p class="reveal">Crediamo nella partecipazione attiva dei cittadini, nel dialogo tra generazioni e nella coesione sociale. Ogni iniziativa nasce dal lavoro volontario dei soci e rafforza il senso di appartenenza alla comunità locale.</p>
+      <div class="values-wrap reveal">
+        <p class="values-hint">I nostri valori <small>· tocca per scoprirli</small></p>
+        <ul class="values" role="tablist" aria-label="I nostri valori"><li><button type="button" role="tab" id="v-solidarieta" aria-selected="true" aria-controls="vp-solidarieta" data-v="solidarieta"><span aria-hidden="true">🤝</span> Solidarietà</button></li><li><button type="button" role="tab" id="v-inclusione" aria-selected="false" aria-controls="vp-inclusione" data-v="inclusione"><span aria-hidden="true">🌍</span> Inclusione</button></li><li><button type="button" role="tab" id="v-legalita" aria-selected="false" aria-controls="vp-legalita" data-v="legalita"><span aria-hidden="true">⚖️</span> Legalità</button></li><li><button type="button" role="tab" id="v-bene-comune" aria-selected="false" aria-controls="vp-bene-comune" data-v="bene-comune"><span aria-hidden="true">🌳</span> Bene comune</button></li><li><button type="button" role="tab" id="v-crescita" aria-selected="false" aria-controls="vp-crescita" data-v="crescita"><span aria-hidden="true">📚</span> Crescita civile e culturale</button></li><li><button type="button" role="tab" id="v-volontariato" aria-selected="false" aria-controls="vp-volontariato" data-v="volontariato"><span aria-hidden="true">💚</span> Volontariato</button></li></ul>
+        <div class="value-panels"><div class="value-panel" role="tabpanel" id="vp-solidarieta" aria-labelledby="v-solidarieta"><span class="value-panel__ico" aria-hidden="true">🤝</span><div><h3>Nessuno resta indietro</h3><p>Operiamo senza scopo di lucro e con finalità solidaristiche. Sosteniamo chi è in difficoltà anche con la cessione gratuita di alimenti e prodotti e con beni o servizi a favore di persone svantaggiate, come previsto dal nostro statuto.</p></div></div><div class="value-panel" role="tabpanel" id="vp-inclusione" aria-labelledby="v-inclusione" hidden><span class="value-panel__ico" aria-hidden="true">🌍</span><div><h3>Un posto per tutti</h3><p>Le nostre attività sono aperte a chiunque condivida i nostri scopi, senza distinzioni. Teniamo insieme giovani e anziani, residenti ed emigrati di ritorno, famiglie e nuovi arrivati, perché il dialogo tra generazioni è il cuore di una comunità viva.</p></div></div><div class="value-panel" role="tabpanel" id="vp-legalita" aria-labelledby="v-legalita" hidden><span class="value-panel__ico" aria-hidden="true">⚖️</span><div><h3>Regole chiare, conti trasparenti</h3><p>Siamo iscritti al Registro Unico Nazionale del Terzo Settore e seguiamo il Codice del Terzo Settore. Bilanci pubblici, libri sociali in ordine e decisioni prese in Assemblea: tra i nostri scopi c'è anche la riqualificazione di beni pubblici inutilizzati o confiscati alla criminalità organizzata.</p></div></div><div class="value-panel" role="tabpanel" id="vp-bene-comune" aria-labelledby="v-bene-comune" hidden><span class="value-panel__ico" aria-hidden="true">🌳</span><div><h3>Il territorio è di tutti</h3><p>Boschi, piazze, sentieri, tradizioni e saperi sono un patrimonio comune. Ci prendiamo cura degli spazi del paese, li riqualifichiamo e li restituiamo alla comunità, per uno sviluppo sostenibile dell'Irpinia.</p></div></div><div class="value-panel" role="tabpanel" id="vp-crescita" aria-labelledby="v-crescita" hidden><span class="value-panel__ico" aria-hidden="true">📚</span><div><h3>Conoscere per partecipare</h3><p>Organizziamo incontri, convegni, laboratori, mostre e attività con le scuole. Vogliamo far conoscere la storia e l'identità di Salza e dell'Irpinia e formare cittadini consapevoli e partecipi.</p></div></div><div class="value-panel" role="tabpanel" id="vp-volontariato" aria-labelledby="v-volontariato" hidden><span class="value-panel__ico" aria-hidden="true">💚</span><div><h3>Il motore di tutto</h3><p>Ogni iniziativa nasce dal tempo donato dai soci volontari. Teniamo il registro dei volontari e rimborsiamo solo le spese documentate, perché l'impegno sia libero e gratuito. Vuoi dare una mano? <a href="#partecipa">Scopri come partecipare</a>.</p></div></div></div>
+      </div>
+    </div>
+    <aside class="idcard reveal" aria-label="Carta d'identità dell'associazione">
+      <div class="idcard__head">
+        <img src="assets/img/logo-320.webp" width="120" height="120" alt="Logo di Bosco Vivo: una grande quercia sopra le colline e il paese">
+        <div>
+          <strong>Bosco Vivo Salza Irpina APS</strong>
+          <span>Ente del Terzo Settore</span>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Iscrizione RUNTS</dt><dd>31 luglio 2026 · Sezione APS<br>Repertorio n. 177710 · Ufficio RUNTS Campania</dd></div>
+        <div><dt>Codice fiscale</dt><dd>92125720646</dd></div>
+        <div><dt>PEC</dt><dd><a href="mailto:boscovivosalzairpinaaps@pec.it">boscovivosalzairpinaaps@pec.it</a></dd></div>
+        <div><dt>Sede legale</dt><dd>Via Banda di Luccaro 16<br>83050 Salza Irpina (AV)</dd></div>
+        <div><dt>Presidente</dt><dd>Alfonso Gerardo Galasso</dd></div>
+        <div><dt>5×1000</dt><dd><span class="pill pill--ok">Attivo</span></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ ATTIVITÀ ============ -->
+<section class="section activities" id="attivita">
+  <div class="wrap">
+    <p class="eyebrow reveal">Cosa facciamo</p>
+    <h2 class="reveal">Otto modi per far vivere il territorio.</h2>
+    <p class="lead reveal">Dal nostro statuto, le attività con cui perseguiamo i nostri scopi. Clicca su una scheda per saperne di più.</p>
+    <div class="cards">
+      <article class="card tilt reveal">
+        <div class="card__icon"><svg viewBox="0 0 48 48"><path d="M8 40h32M12 40V22l12-10 12 10v18M20 40V30h8v10"/><path d="M6 24 24 9l18 15"/></svg></div>
+        <h3>Eventi, sagre e feste popolari</h3>
+        <p>Organizziamo manifestazioni, rassegne e iniziative folkloristiche che celebrano tradizioni, prodotti tipici e identità del territorio.</p>
+        <div class="card__more" hidden><p class="act-sub">Valorizzare tradizioni, prodotti tipici e identità del paese.</p><p>Le feste popolari sono il momento in cui una comunità si riconosce. Organizziamo, promuoviamo e gestiamo eventi, manifestazioni, sagre, feste popolari e rassegne che riportano in piazza le tradizioni locali, i prodotti tipici e la cultura dell'Irpinia.</p><p>Ogni iniziativa è pensata per coinvolgere residenti, famiglie, giovani e chi torna in paese per le feste, e per far conoscere Salza Irpina anche a chi viene da fuori.</p><h4>Cosa può comprendere</h4><ul><li>Sagre e feste legate ai prodotti e alle stagioni</li><li>Rassegne e iniziative culturali e ricreative</li><li>Iniziative folkloristiche e recupero delle tradizioni locali</li><li>Coordinamento di volontari, allestimenti e accoglienza</li></ul><p class="act-ref">Statuto, art. 4, lettera a)</p></div>
+      </article>
+      <article class="card tilt reveal">
+        <div class="card__icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="20" r="8"/><path d="M24 4v4M24 32v4M8 20H4M44 20h-4M12 8l3 3M36 8l-3 3"/><path d="M10 44c4-6 24-6 28 0"/></svg></div>
+        <h3>Promozione del territorio</h3>
+        <p>Raccontiamo Salza e l'Irpinia sotto il profilo culturale, turistico, storico, artistico, ambientale ed enogastronomico.</p>
+        <div class="card__more" hidden><p class="act-sub">Far conoscere Salza Irpina e l'Irpinia, dentro e fuori dal paese.</p><p>Promuoviamo il territorio sotto il profilo culturale, turistico, storico, artistico, ambientale ed enogastronomico. Vogliamo che chi vive qui riscopra ciò che ha e che chi arriva da fuori trovi buoni motivi per tornare.</p><p>Lo facciamo anche con iniziative di animazione territoriale e di marketing territoriale: racconti, percorsi, materiali informativi e presenza online.</p><h4>Cosa può comprendere</h4><ul><li>Itinerari e visite alla scoperta di storia, paesaggio e borgo</li><li>Racconto del territorio sul sito e sui canali social</li><li>Materiali informativi su luoghi, tradizioni e prodotti</li><li>Iniziative di animazione per dare vita al paese tutto l'anno</li></ul><p class="act-ref">Statuto, art. 4, lettera b)</p></div>
+      </article>
+      <article class="card tilt reveal">
+        <div class="card__icon"><svg viewBox="0 0 48 48"><path d="M18 34V10l20-4v24"/><circle cx="13" cy="34" r="5"/><circle cx="33" cy="30" r="5"/></svg></div>
+        <h3>Cultura e aggregazione</h3>
+        <p>Musica, teatro, mostre, incontri, convegni e seminari: occasioni per stare insieme e crescere come comunità.</p>
+        <div class="card__more" hidden><p class="act-sub">Musica, teatro, arte e incontri per stare insieme.</p><p>Realizziamo e gestiamo attività culturali e ricreative di interesse sociale: iniziative musicali, teatrali, artistiche, espositive, editoriali e multimediali.</p><p>Accanto agli spettacoli organizziamo incontri, convegni, seminari e momenti di aggregazione, perché la cultura è anche un modo per conoscersi e fare comunità.</p><h4>Cosa può comprendere</h4><ul><li>Serate musicali e spettacoli teatrali</li><li>Mostre ed esposizioni</li><li>Pubblicazioni e contenuti multimediali sul territorio</li><li>Incontri, convegni e seminari aperti a tutti</li></ul><p class="act-ref">Statuto, art. 4, lettera c)</p></div>
+      </article>
+      <article class="card tilt reveal">
+        <div class="card__icon"><svg viewBox="0 0 48 48"><path d="M10 22h28l-3 18H13z"/><path d="M16 22c0-6 4-10 8-10s8 4 8 10"/><path d="M24 6v6"/></svg></div>
+        <h3>Sapori e saperi contadini</h3>
+        <p>Laboratori, dimostrazioni e attività didattiche sulla cultura enogastronomica e sulle tradizioni artigiane.</p>
+        <div class="card__more" hidden><p class="act-sub">Custodire e tramandare la cultura del cibo e del lavoro.</p><p>Promuoviamo e diffondiamo la cultura enogastronomica locale e le tradizioni contadine e artigiane, perché sono parte viva della nostra identità.</p><p>Lo facciamo con attività dimostrative, laboratoriali, divulgative e didattiche, mettendo in contatto chi custodisce questi saperi con chi vuole impararli, a partire dai più giovani.</p><h4>Cosa può comprendere</h4><ul><li>Laboratori pratici e dimostrazioni dal vivo</li><li>Attività didattiche con scuole e famiglie</li><li>Racconto dei mestieri e delle tecniche tradizionali</li><li>Valorizzazione dei prodotti tipici locali</li></ul><p class="act-ref">Statuto, art. 4, lettera d)</p></div>
+      </article>
+      <article class="card tilt reveal">
+        <div class="card__icon"><svg viewBox="0 0 48 48"><circle cx="14" cy="16" r="5"/><circle cx="34" cy="16" r="5"/><path d="M6 36c0-6 4-10 8-10s8 4 8 10M26 36c0-6 4-10 8-10s8 4 8 10"/><path d="M20 26h8"/></svg></div>
+        <h3>Reti e collaborazioni</h3>
+        <p>Lavoriamo con enti pubblici e privati, scuole, pro loco, comitati e altri enti del Terzo Settore.</p>
+        <div class="card__more" hidden><p class="act-sub">Fare rete per realizzare progetti più grandi.</p><p>Nessuno fa tutto da solo. Collaboriamo con enti pubblici e privati, istituzioni scolastiche, associazioni, comitati, pro loco e altri enti del Terzo Settore.</p><p>L'obiettivo è realizzare insieme progetti e iniziative coerenti con le nostre finalità, mettendo in comune idee, competenze e risorse.</p><h4>Cosa può comprendere</h4><ul><li>Iniziative condivise con il Comune e le istituzioni</li><li>Progetti con le scuole del territorio</li><li>Collaborazioni con pro loco, comitati e associazioni</li><li>Partenariati con altri enti del Terzo Settore</li></ul><p class="act-ref">Statuto, art. 4, lettera e)</p></div>
+      </article>
+      <article class="card tilt reveal">
+        <div class="card__icon"><svg viewBox="0 0 48 48"><path d="M8 12h32v20H20l-8 6v-6H8z"/><path d="M15 20h18M15 25h12"/></svg></div>
+        <h3>Sensibilizzazione e formazione</h3>
+        <p>Informiamo e formiamo la comunità su partecipazione civica, coesione sociale e tutela del patrimonio comune.</p>
+        <div class="card__more" hidden><p class="act-sub">Una comunità informata partecipa di più.</p><p>Svolgiamo attività di sensibilizzazione, informazione e formazione rivolte alla comunità locale.</p><p>Al centro ci sono la partecipazione civica, la coesione sociale e la tutela del patrimonio comune: temi che riguardano tutti e su cui vogliamo creare consapevolezza.</p><h4>Cosa può comprendere</h4><ul><li>Incontri pubblici su temi di interesse per il paese</li><li>Momenti formativi per volontari e cittadini</li><li>Iniziative sulla cura del patrimonio comune</li><li>Attività che favoriscono il dialogo tra generazioni</li></ul><p class="act-ref">Statuto, art. 4, lettera f)</p></div>
+      </article>
+      <article class="card tilt reveal">
+        <div class="card__icon"><svg viewBox="0 0 48 48"><path d="M24 6c-8 0-14 6-14 14 0 10 14 22 14 22s14-12 14-22c0-8-6-14-14-14z"/><circle cx="24" cy="20" r="5"/></svg></div>
+        <h3>Spazi e beni comuni</h3>
+        <p>Gestiamo e riqualifichiamo spazi e aree, pubblici o privati, per restituirli alla vita del paese.</p>
+        <div class="card__more" hidden><p class="act-sub">Restituire luoghi alla vita del paese.</p><p>Possiamo gestire, anche in via temporanea, spazi, aree pubbliche o private, strutture e beni concessi in uso, per realizzare le attività dell'associazione.</p><p>Tra i nostri scopi c'è anche la riqualificazione di beni pubblici inutilizzati o di beni confiscati alla criminalità organizzata: luoghi che tornano a essere della comunità.</p><h4>Cosa può comprendere</h4><ul><li>Cura e animazione di spazi pubblici</li><li>Uso di strutture concesse per le attività sociali</li><li>Riqualificazione di beni inutilizzati</li><li>Restituzione dei luoghi alla comunità</li></ul><p class="act-ref">Statuto, art. 4, lettera g)</p></div>
+      </article>
+      <article class="card tilt reveal">
+        <div class="card__icon"><svg viewBox="0 0 48 48"><path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8"/><path d="M18 24h14M18 30h14M18 36h8"/></svg></div>
+        <h3>Bandi e progetti</h3>
+        <p>Partecipiamo a bandi e programmi promossi da enti locali, nazionali ed europei per portare risorse sul territorio.</p>
+        <div class="card__more" hidden><p class="act-sub">Portare risorse e opportunità sul territorio.</p><p>Partecipiamo a bandi, programmi e progetti promossi e finanziati da enti locali, nazionali ed europei.</p><p>Così possiamo trasformare le idee in progetti concreti per Salza Irpina, con la trasparenza nella gestione delle risorse richiesta a un ente del Terzo Settore.</p><h4>Cosa può comprendere</h4><ul><li>Ricerca di bandi e opportunità di finanziamento</li><li>Progettazione insieme a partner e istituzioni</li><li>Gestione e rendicontazione dei progetti</li><li>Bilanci e informazioni pubblicate in modo trasparente</li></ul><p class="act-ref">Statuto, art. 4, lettera h)</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<div class="act-modal" id="act-modal" hidden>
+  <div class="act-modal__backdrop" data-close></div>
+  <div class="act-modal__box" role="dialog" aria-modal="true" aria-labelledby="act-title" tabindex="-1">
+    <button type="button" class="act-modal__x" data-close aria-label="Chiudi">×</button>
+    <div class="act-modal__head"><div class="card__icon" id="act-ico"></div><div><p class="eyebrow" id="act-count"></p><h3 id="act-title"></h3></div></div>
+    <div class="act-modal__body" id="act-body"></div>
+    <div class="act-modal__nav"><button type="button" class="btn btn--ghost" id="act-prev">← Precedente</button><a href="#partecipa" class="btn" data-close>Partecipa con noi</a><button type="button" class="btn btn--ghost" id="act-next">Successiva →</button></div>
+  </div>
+</div>
+
+<div class="act-modal" id="vol-modal" hidden>
+  <div class="act-modal__backdrop" data-close></div>
+  <div class="act-modal__box" role="dialog" aria-modal="true" aria-labelledby="vol-title" tabindex="-1">
+    <button type="button" class="act-modal__x" data-close aria-label="Chiudi">×</button>
+    <div class="act-modal__head"><div class="card__icon"><svg viewBox="0 0 48 48"><path d="M24 40S6 29 6 17a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 12-18 23-18 23z"/></svg></div><div><p class="eyebrow">Partecipa</p><h3 id="vol-title">Diventa volontario</h3></div></div>
+    <form class="form form--plain" id="volForm" novalidate>
+      <p class="form__intro">Lasciaci i tuoi contatti e dicci dove ti piacerebbe dare una mano: ti richiamiamo noi.</p>
+      <div class="form__row">
+        <label>Nome<input name="nome" required autocomplete="given-name"></label>
+        <label>Cognome<input name="cognome" required autocomplete="family-name"></label>
+      </div>
+      <div class="form__row">
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Telefono<input name="telefono" type="tel" autocomplete="tel" inputmode="tel"></label>
+      </div>
+      <fieldset class="chips">
+        <legend>Dove vorresti aiutare?</legend>
+        <label><input type="checkbox" name="disponibilita" value="eventi"><span>Eventi e feste</span></label>
+        <label><input type="checkbox" name="disponibilita" value="laboratori"><span>Laboratori e scuole</span></label>
+        <label><input type="checkbox" name="disponibilita" value="sentieri_ambiente"><span>Sentieri e ambiente</span></label>
+        <label><input type="checkbox" name="disponibilita" value="comunicazione"><span>Comunicazione e foto</span></label>
+        <label><input type="checkbox" name="disponibilita" value="altro"><span>Altro</span></label>
+      </fieldset>
+      <label>Messaggio (facoltativo)<textarea name="messaggio" rows="3" placeholder="Giorni in cui sei libero, competenze, idee…"></textarea></label>
+      <label class="hp" aria-hidden="true">Sito web<input name="sito_web" tabindex="-1" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" name="privacy" required> <span>Ho letto l'<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</span></label>
+      <button class="btn btn--primary" type="submit">Invia la candidatura</button>
+      <div class="form__msg" role="status"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ NUMERI ============ -->
+<section class="numbers" aria-label="Salza Irpina in numeri">
+  <div class="wrap numbers__grid">
+    <div class="num reveal"><strong data-count="547">0</strong><span>metri sul livello del mare</span></div>
+    <div class="num reveal"><strong data-count="4.96" data-dec="2">0</strong><span>km² di territorio</span></div>
+    <div class="num reveal"><strong data-count="726">0</strong><span>abitanti (ISTAT 2024)</span></div>
+    <div class="num reveal"><strong data-count="20" data-suffix=" €">0</strong><span>quota annuale per essere soci</span></div>
+  </div>
+</section>
+
+<!-- ============ TERRITORIO ============ -->
+<section class="section land" id="territorio">
+  <div class="wrap grid-2 grid-2--top">
+    <div class="land__intro">
+      <p class="eyebrow reveal">Il nostro territorio</p>
+      <h2 class="reveal">Salza Irpina, <em>Sàoza</em>.</h2>
+      <p class="reveal">Un piccolo comune della provincia di Avellino, tra le colline dell'Irpinia, attraversato dalla Via Appia e parte della Comunità montana Terminio Cervialto. Nello stemma c'è una foglia di castagno: un omaggio alla coltura che da sempre segna la valle del torrente Salzola.</p>
+      <div class="crest reveal" id="crestOpen" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Apri la storia di Salza Irpina">
+        <svg viewBox="0 0 120 140" aria-hidden="true" class="crest__svg">
+          <path d="M10 10h100v60c0 35-25 55-50 65C35 125 10 105 10 70z" fill="#b3261e"/>
+          <g fill="#f2c14e"><circle cx="35" cy="28" r="4"/><circle cx="60" cy="24" r="4"/><circle cx="85" cy="28" r="4"/>
+          <text x="26" y="88" font-size="22" font-family="Georgia,serif" font-weight="700">S</text><text x="80" y="88" font-size="22" font-family="Georgia,serif" font-weight="700">A</text></g>
+          <path d="M60 40c-12 10-14 30-4 48 2 4 6 4 8 0 10-18 8-38-4-48z" fill="#6b8f3a"/><path d="M60 44v54" stroke="#3f5a20" stroke-width="2"/>
+        </svg>
+        <p><strong>Lo stemma</strong> Campo rosso, foglia di castagno al naturale, le lettere S e A d'oro (da <em>Salsula Abellinensis</em>) e tre stelle in capo. <span class="crest__cta">Leggi la storia di Salza →</span> <small>Illustrazione stilizzata.</small></p>
+      </div>
+    </div>
+    <ol class="timeline" aria-label="Breve storia di Salza Irpina">
+      <li class="reveal"><span class="timeline__when">Età romana</span><h3>Il sale e le prime tracce</h3><p>Sepolcreti e reperti testimoniano i primi insediamenti. Secondo la tradizione il nome viene dal latino <em>salsa</em>, per una sorgente di acqua salata, i "tre cannuoli".</p></li>
+      <li class="reveal"><span class="timeline__when">1760 – 1806</span><h3>Il marchesato</h3><p>Il feudo passa al genovese Gian Domenico Berio, marchese di Salza, e resta alla famiglia fino all'abolizione della feudalità.</p></li>
+      <li class="reveal"><span class="timeline__when">Inizio '900</span><h3>Il paese dei calzolai</h3><p>La maggior parte dei salzesi lavora come calzolaio, un mestiere oggi scomparso ma ancora vivo nei racconti.</p></li>
+      <li class="reveal"><span class="timeline__when">1980</span><h3>Il terremoto e la rinascita</h3><p>Il sisma del 23 novembre segna profondamente il paese. Per l'impegno nella ricostruzione Salza riceverà un riconoscimento al valore civico.</p></li>
+      <li class="reveal is-us"><span class="timeline__when">2026</span><h3>Nasce Bosco Vivo</h3><p>Il 9 marzo viene firmato lo statuto. Il 31 luglio l'associazione entra nel Registro Unico Nazionale del Terzo Settore come APS.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="act-modal" id="storia-modal" hidden>
+  <div class="act-modal__backdrop" data-close></div>
+  <div class="act-modal__box act-modal__box--wide" role="dialog" aria-modal="true" aria-labelledby="storia-title" tabindex="-1">
+    <button type="button" class="act-modal__x" data-close aria-label="Chiudi">×</button>
+    <div class="act-modal__head"><svg viewBox="0 0 120 140" aria-hidden="true" class="storia__crest"><path d="M10 10h100v60c0 35-25 55-50 65C35 125 10 105 10 70z" fill="#b3261e"/><g fill="#f2c14e"><circle cx="35" cy="28" r="4"/><circle cx="60" cy="24" r="4"/><circle cx="85" cy="28" r="4"/><text x="26" y="88" font-size="22" font-family="Georgia,serif" font-weight="700">S</text><text x="80" y="88" font-size="22" font-family="Georgia,serif" font-weight="700">A</text></g><path d="M60 40c-12 10-14 30-4 48 2 4 6 4 8 0 10-18 8-38-4-48z" fill="#6b8f3a"/><path d="M60 44v54" stroke="#3f5a20" stroke-width="2"/></svg><div><p class="eyebrow">Il nostro territorio</p><h3 id="storia-title">La storia di Salza Irpina</h3></div></div>
+    <div class="act-modal__body storia">
+      <p class="act-sub">Un piccolo paese della valle del Salzola, tra la Via Appia e i castagneti, con una storia che parte dal sale.</p>
+
+      <h4>Il nome e le origini</h4>
+      <p>I primi insediamenti noti risalgono all'età romana: lo testimoniano sepolcreti e altri reperti archeologici trovati nel territorio. Secondo la tradizione il nome viene dal latino <em>salsa</em>, "salata", per una sorgente di acqua sodico-clorurata, i "tre cannuoli", da cui in epoca romana si sarebbe ricavato il sale. L'aggettivo "Irpina" richiama la regione storica dell'Irpinia.</p>
+
+      <h4>Lo stemma</h4>
+      <p>Su campo rosso c'è una foglia di castagno al naturale, tra le lettere d'oro S e A, con tre stelle d'oro in capo. La foglia ricorda la coltura del castagno nella valle del torrente Salzola. Le lettere sono le iniziali di <em>Salsula Abellinensis</em>, perché il paese faceva parte del territorio di Avellino. Il rosso potrebbe richiamare il blasone dei marchesi di Salza. Il gonfalone è un drappo azzurro.</p>
+
+      <h4>Il feudo e i marchesi (1760–1806)</h4>
+      <p>Nel 1760 il feudo di Salza passò al patrizio genovese Gian Domenico Berio, marchese di Salza. La famiglia (in alcune fonti indicata come "Boerio") lo tenne fino al 1806, quando fu abolita la feudalità. Agente generale del feudo fu Mario Capozzi (1772–1840), che mise insieme un ampio patrimonio, compreso il palazzo di Salza.</p>
+      <p>Nel centro storico si trova il Palazzo Imperiale, della fine del Seicento, con un portale settecentesco e alcune sale affrescate. È stato restaurato dopo il terremoto del 1980.</p>
+
+      <h4>L'Ottocento e "Re Michele"</h4>
+      <p>La figura più nota della storia salzese è Michele Capozzi (1836–1917). Fu sindaco di Salza dal 1861, consigliere provinciale dal 1865 e deputato dal 1867 per undici legislature. Per ventun anni presiedette il Consiglio provinciale di Avellino. Francesco De Sanctis, che lo conosceva bene, lo soprannominò "Re Michele" e gli dedicò un capitolo del suo <em>Un viaggio elettorale</em>.</p>
+      <p>Le carte dell'archivio della famiglia Capozzi raccontano anche la vita del paese: il plebiscito del 1860, la prima leva del 1862, il colera del 1867, il terremoto del 1875 e l'attività della Congrega di Carità.</p>
+
+      <h4>Il Novecento</h4>
+      <p>All'inizio del Novecento la maggior parte dei salzesi faceva il calzolaio, un mestiere poi scomparso del tutto. Il paese era servito da una stazione sulla ferrovia Avellino–Rocchetta Sant'Antonio.</p>
+      <p>Il terremoto del 23 novembre 1980 colpì duramente Salza. Il 9 novembre 2005 il Comune ha ricevuto un'onorificenza per la dignità, lo spirito di sacrificio e l'impegno civile della comunità nella ricostruzione: un «mirabile esempio di valore civico ed altissimo senso di abnegazione».</p>
+
+      <h4>Oggi</h4>
+      <p>Salza Irpina conta circa 726 abitanti (ISTAT 2024) e fa parte della Comunità montana Terminio Cervialto. La festa più sentita è quella della Madonna delle Grazie, la seconda domenica di settembre, che riporta in paese anche gli emigrati. In autunno ci sono le sagre della castagna e del fungo porcino.</p>
+
+      <div class="storia__fonti">
+        <h4>Fonti</h4>
+        <ul>
+          <li><a href="https://it.wikipedia.org/wiki/Salza_Irpina" target="_blank" rel="noopener">Wikipedia, voce "Salza Irpina"</a>, con la sua bibliografia: C. Iandolo, <em>Salza Irpina, paese di Michele Capozzi</em>; F. Ricciardi, <em>Saggi per una storia di Salza Irpina e della famiglia Capozzi</em>.</li>
+          <li><a href="https://sabcampania.cultura.gov.it/wp-content/uploads/Inventari/ARCHIVIO%20CAPOZZI.pdf" target="_blank" rel="noopener">Soprintendenza archivistica e bibliografica della Campania, inventario dell'Archivio Capozzi</a> (Ministero della Cultura).</li>
+          <li><a href="https://www.castellidirpinia.com/salza_en.html" target="_blank" rel="noopener">Castelli d'Irpinia, scheda su Salza Irpina</a> (Palazzo Imperiale).</li>
+          <li>F. De Sanctis, <em>Un viaggio elettorale</em>, capitolo "Re Michele".</li>
+        </ul>
+        <p class="act-ref">Abbiamo riportato solo notizie presenti in queste fonti. Se hai documenti o ricordi da aggiungere, scrivici.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ EVENTI ============ -->
+<section class="section events" id="eventi">
+  <div class="wrap">
+    <p class="eyebrow reveal">Eventi</p>
+    <h2 class="reveal">Il calendario del paese.</h2>
+    <p class="lead reveal">Le nostre iniziative e gli appuntamenti della tradizione salzese, stagione dopo stagione.</p>
+
+    <div class="tabs reveal" role="tablist" aria-label="Filtra gli eventi">
+      <button role="tab" aria-selected="true" data-f="tutti">Tutti</button>
+      <button role="tab" aria-selected="false" data-f="nostri">Le nostre iniziative</button>
+      <button role="tab" aria-selected="false" data-f="tradizione">Tradizione</button>
+    </div>
+
+    <div class="events__list" id="eventsList">
+      <article class="event event--todo reveal" data-cat="nostri">
+        <div class="event__date"><span>Presto</span><strong>2027</strong></div>
+        <div class="event__body">
+          <span class="tag tag--us">Bosco Vivo</span>
+          <h3>Il primo calendario di Bosco Vivo</h3>
+          <p>Stiamo preparando il programma delle prime iniziative. Lo pubblicheremo qui: iscriviti agli aggiornamenti scrivendoci.</p>
+        </div>
+        <a class="event__cta" href="#contatti">Avvisami</a>
+      </article>
+      <article class="event event--todo reveal" data-cat="nostri">
+        <div class="event__date"><span>Entro</span><strong>30 giu</strong></div>
+        <div class="event__body">
+          <span class="tag tag--us">Bosco Vivo</span>
+          <h3>Assemblea dei soci</h3>
+          <p>Approvazione del bilancio del primo esercizio (2026). La convocazione arriva ai soci almeno 7 giorni prima, anche via email.</p>
+        </div>
+        <a class="event__cta" href="https://gestione.boscovivosalzairpina.it">Area soci</a>
+      </article>
+      <article class="event reveal" data-cat="tradizione">
+        <div class="event__date"><span>Agosto</span><strong>3 sere</strong></div>
+        <div class="event__body">
+          <span class="tag">Tradizione</span>
+          <h3>Sagra degli spaghetti ai funghi porcini</h3>
+          <p>Uno degli appuntamenti più amati dell'estate salzese, arrivato nel 2026 alla 42ª edizione: porcini, pizzillo fritto, provolone impiccato, musica e stand.</p>
+        </div>
+      </article>
+      <article class="event reveal" data-cat="tradizione">
+        <div class="event__date"><span>Settembre</span><strong>2ª dom.</strong></div>
+        <div class="event__body">
+          <span class="tag">Tradizione</span>
+          <h3>Festa della Madonna delle Grazie</h3>
+          <p>La festa organizzata ogni anno da un comitato locale, quando tanti salzesi emigrati tornano a casa.</p>
+        </div>
+      </article>
+      <article class="event reveal" data-cat="tradizione">
+        <div class="event__date"><span>Autunno</span><strong>🌰</strong></div>
+        <div class="event__body">
+          <span class="tag">Tradizione</span>
+          <h3>Il tempo delle castagne</h3>
+          <p>Il castagno è nel nostro stemma e nella nostra storia: l'autunno è la stagione delle sagre dedicate alla castagna.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARTECIPA ============ -->
+<section class="section join" id="partecipa">
+  <div class="wrap">
+    <p class="eyebrow reveal">Partecipa</p>
+    <h2 class="reveal">Tre modi per far parte del bosco.</h2>
+
+    <div class="join__grid">
+      <article class="join__card join__card--main reveal">
+        <span class="join__badge">20 € / anno</span>
+        <h3>Diventa socio</h3>
+        <p>Possono aderire tutte le persone che condividono i nostri scopi. I minori entrano con la firma di un genitore.</p>
+        <ol class="steps">
+          <li><strong>Fai domanda</strong> scritta di ammissione.</li>
+          <li><strong>Il Consiglio Direttivo</strong> la esamina entro 60 giorni.</li>
+          <li><strong>Versi la quota</strong> per l'anno solare.</li>
+          <li><strong>Partecipi e voti</strong> in Assemblea dopo 3 mesi dall'iscrizione.</li>
+        </ol>
+        <a href="https://gestione.boscovivosalzairpina.it/diventa-socio" class="btn btn--primary">Richiedi l'iscrizione</a>
+        <small class="note">Compili la domanda online in pochi minuti: il Consiglio Direttivo ti risponde via email. Per dubbi scrivi a <a href="mailto:info@boscovivosalzairpina.it">info@boscovivosalzairpina.it</a>.</small>
+      </article>
+
+      <article class="join__card reveal">
+        <div class="card__icon"><svg viewBox="0 0 48 48"><path d="M24 40S6 29 6 17a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 12-18 23-18 23z"/></svg></div>
+        <h3>Diventa volontario</h3>
+        <p>Dai una mano agli eventi, ai laboratori e ai progetti. Teniamo il registro dei volontari e rimborsiamo le spese documentate.</p>
+        <button type="button" class="link-arrow link-btn" id="volOpen" aria-haspopup="dialog">Mi propongo</button>
+      </article>
+
+      <article class="join__card join__card--5x1000 reveal">
+        <div class="card__icon"><svg viewBox="0 0 48 48"><path d="M10 8h28v32H10z"/><path d="M16 16h16M16 22h16M16 28h8"/><path d="m28 32 3 3 6-7"/></svg></div>
+        <h3>Dona il 5×1000</h3>
+        <p>Nella dichiarazione dei redditi firma nel riquadro degli enti del Terzo Settore e scrivi il nostro codice fiscale. A te non costa nulla.</p>
+        <button class="cf" id="copyCf" type="button" aria-label="Copia il codice fiscale 92125720646">
+          <span class="cf__num">92125720646</span>
+          <span class="cf__act" aria-live="polite">Copia</span>
+        </button>
+      </article>
+    </div>
+
+    <div class="faq reveal">
+      <h3>Domande frequenti</h3>
+      <details><summary>Quando va pagata la quota?</summary><p>La quota vale per l'anno solare e va versata entro 90 giorni dall'inizio dell'anno. Senza il pagamento si decade dalla qualità di socio.</p></details>
+      <details><summary>Se la domanda viene respinta?</summary><p>Il rigetto è sempre motivato e comunicato all'interessato, che può chiedere che sull'appello si pronunci l'Assemblea dei soci.</p></details>
+      <details><summary>Posso partecipare all'Assemblea da remoto?</summary><p>Sì, lo statuto ammette la partecipazione in videoconferenza. Ogni socio può anche delegare un altro socio (una delega a testa).</p></details>
+      <details><summary>Serve essere di Salza Irpina?</summary><p>No. Operiamo soprattutto in provincia di Avellino, ma chiunque condivida i nostri scopi può chiedere di aderire.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRASPARENZA ============ -->
+<section class="section transp" id="trasparenza">
+  <div class="wrap">
+    <p class="eyebrow reveal">Trasparenza</p>
+    <h2 class="reveal">Conti chiari, porte aperte.</h2>
+    <div class="docs">
+      <a class="doc reveal is-todo" href="#trasparenza" aria-disabled="true">
+        <span class="doc__ico">PDF</span><span><strong>Statuto</strong><small>Firmato il 9 marzo 2026 · in pubblicazione</small></span>
+      </a>
+      <a class="doc reveal is-todo" href="#trasparenza" aria-disabled="true">
+        <span class="doc__ico">PDF</span><span><strong>Bilancio 2026</strong><small>Primo esercizio · approvazione entro il 30 giugno 2027</small></span>
+      </a>
+      <a class="doc reveal is-todo" href="#trasparenza" aria-disabled="true">
+        <span class="doc__ico">€</span><span><strong>Contributi pubblici</strong><small>Eventuali contributi ricevuti, come previsto dalla legge</small></span>
+      </a>
+      <a class="doc reveal is-todo" href="#trasparenza" aria-disabled="true">
+        <span class="doc__ico">👥</span><span><strong>Organi sociali</strong><small>Presidente e Consiglio Direttivo · elenco in arrivo</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATTI ============ -->
+<section class="section contact" id="contatti">
+  <div class="wrap grid-2">
+    <div>
+      <p class="eyebrow reveal">Contatti</p>
+      <h2 class="reveal">Scrivici, ti rispondiamo.</h2>
+      <ul class="contact__list reveal">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:info@boscovivosalzairpina.it">info@boscovivosalzairpina.it</a></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>PEC: <a href="mailto:boscovivosalzairpinaaps@pec.it">boscovivosalzairpinaaps@pec.it</a></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Via Banda di Luccaro 16, 83050 Salza Irpina (AV)</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg><span class="muted">Instagram e Facebook · in arrivo</span></li>
+      </ul>
+      <a class="btn btn--light reveal" href="https://www.openstreetmap.org/search?query=Salza%20Irpina%20AV" target="_blank" rel="noopener">Apri la mappa</a>
+    </div>
+    <form class="form reveal" id="contactForm" novalidate>
+      <label>Nome<input name="nome" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Di cosa vuoi parlarci?
+        <select name="motivo">
+          <option>Informazioni</option><option>Diventare socio</option><option>Fare volontariato</option><option>Proporre una collaborazione</option><option>Altro</option>
+        </select>
+      </label>
+      <label>Messaggio<textarea name="messaggio" rows="5" required></textarea></label>
+      <label class="hp" aria-hidden="true">Sito web<input name="sito_web" tabindex="-1" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" name="privacy" required> <span>Ho letto l'<a href="privacy.html">informativa privacy</a>.</span></label>
+      <button class="btn btn--primary" type="submit">Invia il messaggio</button>
+      <div class="form__msg" id="formMsg" role="status"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <svg class="footer__wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 0 480 80 720 40 S 1200 0 1440 40 V80 H0Z"/></svg>
+  <div class="wrap footer__grid">
+    <div>
+      <div class="brand brand--foot"><img src="assets/img/logo-96.webp" width="52" height="52" alt=""><span class="brand__txt"><strong>Bosco Vivo</strong><small>Salza Irpina APS</small></span></div>
+      <p>Associazione di Promozione Sociale iscritta al RUNTS dal 31/07/2026, repertorio n. 177710.</p>
+    </div>
+    <div>
+      <h4>Dati</h4>
+      <p>C.F. 92125720646<br>Via Banda di Luccaro 16<br>83050 Salza Irpina (AV)<br>PEC: <a href="mailto:boscovivosalzairpinaaps@pec.it">boscovivosalzairpinaaps@pec.it</a></p>
+    </div>
+    <div>
+      <h4>Link</h4>
+      <p><a href="https://gestione.boscovivosalzairpina.it">Area soci</a><br><a href="#trasparenza">Trasparenza</a><br><a href="privacy.html">Privacy e cookie</a></p>
+    </div>
+  </div>
+  <p class="footer__legal">© <span id="year">2026</span> Bosco Vivo Salza Irpina APS · Questo sito non usa cookie di profilazione.</p>
+</footer>
+
+<button class="totop" id="totop" aria-label="Torna su">↑</button>
+<script src="assets/js/main.js?v=20261210g" defer></script>
+</body>
+</html>

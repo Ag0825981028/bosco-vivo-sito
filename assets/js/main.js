@@ -1,0 +1,322 @@
+/* Bosco Vivo — interazioni del sito */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Nav: sfondo allo scroll, barra di avanzamento, torna su */
+  const nav = $('#nav'), bar = $('#progress'), top = $('#totop');
+  const onScroll = () => {
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle('is-scrolled', y > 40);
+    bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+    top.classList.toggle('is-on', y > innerHeight);
+    parallax(y);
+  };
+  top.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+  /* Menu mobile */
+  const burger = $('#burger'), menu = $('#menu');
+  burger.addEventListener('click', () => {
+    const open = burger.getAttribute('aria-expanded') !== 'true';
+    burger.setAttribute('aria-expanded', open);
+    menu.classList.toggle('is-open', open);
+  });
+  $$('a', menu).forEach(a => a.addEventListener('click', () => {
+    burger.setAttribute('aria-expanded', 'false'); menu.classList.remove('is-open');
+  }));
+
+  /* Voce di menu attiva */
+  const links = $$('.nav__links a[href^="#"]');
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(l => l.classList.toggle('is-active', l.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('section[id]').forEach(s => spy.observe(s));
+
+  /* Parallasse colline (scroll + mouse) */
+  const layers = $$('[data-depth]');
+  let mx = 0, my = 0, sy = 0;
+  function parallax(y = sy) {
+    sy = y;
+    if (reduce || y > innerHeight * 1.2) return;
+    layers.forEach(l => {
+      const d = +l.dataset.depth;
+      l.style.transform = `translate3d(${mx * d * 40}px, ${y * d * 0.6 + my * d * 20}px, 0)`;
+    });
+  }
+  addEventListener('mousemove', e => {
+    mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5;
+    requestAnimationFrame(() => parallax());
+  }, { passive: true });
+  addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
+  onScroll();
+
+  /* Comparsa progressiva */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  $$('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 80}ms`;
+    io.observe(el);
+  });
+
+  /* Contatori */
+  const fmt = (v, dec) => v.toLocaleString('it-IT', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, end = +el.dataset.count, dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || '';
+    cio.unobserve(el);
+    if (reduce) { el.textContent = fmt(end, dec) + suf; return; }
+    const t0 = performance.now(), dur = 1600;
+    const step = t => {
+      const p = Math.min((t - t0) / dur, 1), k = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(end * k, dec) + suf;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  $$('[data-count]').forEach(el => cio.observe(el));
+
+  /* Card con inclinazione 3D */
+  if (!reduce && matchMedia('(hover:hover)').matches) {
+    $$('.tilt').forEach(c => {
+      c.addEventListener('mousemove', e => {
+        const r = c.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-4px)`;
+      });
+      c.addEventListener('mouseleave', () => { c.style.transform = ''; });
+    });
+  }
+
+  /* Filtro eventi */
+  const tabs = $$('.tabs [role=tab]');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-selected', x === t));
+    const f = t.dataset.f;
+    $$('#eventsList .event').forEach(ev => {
+      const show = f === 'tutti' || ev.dataset.cat === f;
+      ev.classList.toggle('is-hidden', !show);
+      if (show) ev.classList.add('is-in');
+    });
+  }));
+
+  /* Valori: schede cliccabili */
+  const vbtns = $$('.values [role=tab]');
+  const showV = b => {
+    vbtns.forEach(x => { const on = x === b; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#vp-' + x.dataset.v).hidden = !on; });
+  };
+  vbtns.forEach((b, i) => {
+    b.addEventListener('click', () => showV(b));
+    b.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); const n = vbtns[(i + d + vbtns.length) % vbtns.length]; showV(n); n.focus(); }
+    });
+  });
+  if (vbtns.length) showV(vbtns[0]);
+
+  /* Attività: finestra con descrizione dettagliata */
+  (function(){
+    var cards=[].slice.call(document.querySelectorAll('#attivita .card'));
+    var m=document.getElementById('act-modal'); if(!m||!cards.length) return;
+    var box=m.querySelector('.act-modal__box'), cur=0, last=null;
+    function fill(i){
+      cur=(i+cards.length)%cards.length; var c=cards[cur];
+      document.getElementById('act-ico').innerHTML=c.querySelector('.card__icon').innerHTML;
+      document.getElementById('act-title').textContent=c.querySelector('h3').textContent;
+      document.getElementById('act-count').textContent='Attività '+(cur+1)+' di '+cards.length;
+      document.getElementById('act-body').innerHTML=c.querySelector('.card__more').innerHTML;
+      box.scrollTop=0;
+    }
+    function open(i){ last=document.activeElement; fill(i); m.hidden=false; document.body.classList.add('modal-open'); box.focus(); }
+    function close(){ m.hidden=true; document.body.classList.remove('modal-open'); if(last&&last.focus) last.focus(); }
+    cards.forEach(function(c,i){
+      c.setAttribute('role','button'); c.setAttribute('tabindex','0'); c.setAttribute('aria-haspopup','dialog');
+      c.setAttribute('aria-label',c.querySelector('h3').textContent+': apri la descrizione');
+      c.addEventListener('click',function(e){ if(e.target.closest('a')) return; open(i); });
+      c.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(i); } });
+    });
+    m.addEventListener('click',function(e){ if(e.target.closest('[data-close]')) close(); });
+    document.getElementById('act-prev').addEventListener('click',function(){fill(cur-1);});
+    document.getElementById('act-next').addEventListener('click',function(){fill(cur+1);});
+    document.addEventListener('keydown',function(e){
+      if(m.hidden) return;
+      if(e.key==='Escape') close();
+      else if(e.key==='ArrowRight') fill(cur+1);
+      else if(e.key==='ArrowLeft') fill(cur-1);
+      else if(e.key==='Tab'){
+        var f=[].slice.call(box.querySelectorAll('button,a[href]')); var a=f[0], z=f[f.length-1];
+        if(e.shiftKey&&(document.activeElement===a||document.activeElement===box)){e.preventDefault();z.focus();}
+        else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}
+      }
+    });
+  })();
+
+  /* Copia codice fiscale 5x1000 */
+  const cf = $('#copyCf');
+  cf.addEventListener('click', async () => {
+    const act = $('.cf__act', cf);
+    try { await navigator.clipboard.writeText('92125720646'); act.textContent = 'Copiato ✓'; }
+    catch { const r = document.createRange(); r.selectNodeContents($('.cf__num', cf)); getSelection().removeAllRanges(); getSelection().addRange(r); act.textContent = 'Selezionato'; }
+    cf.classList.add('is-copied');
+    setTimeout(() => { act.textContent = 'Copia'; cf.classList.remove('is-copied'); }, 2200);
+  });
+
+  /* Invio moduli al gestionale (con riserva: testo da copiare) */
+  const API = 'https://gestione.boscovivosalzairpina.it/api/';
+  const INFO = 'info@boscovivosalzairpina.it';
+  const toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl);
+  let toastT; const toast = t => { toastEl.textContent = t; toastEl.classList.add('is-on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('is-on'), 3800); };
+  const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); return ok; } };
+
+  /* Link email: oltre ad aprire la posta, copiano l'indirizzo */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="mailto:"]'); if (!a) return;
+    const addr = decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0]);
+    copy(addr).then(ok => { if (ok) toast(`Indirizzo copiato: ${addr}`); });
+  });
+
+  async function sendForm(form, endpoint, data, fallbackText, okText) {
+    const msg = $('.form__msg', form), btn = $('button[type=submit]', form);
+    msg.classList.remove('is-error', 'is-ok'); msg.textContent = '';
+    if (!form.checkValidity()) { msg.textContent = 'Compila i campi obbligatori e accetta l\'informativa privacy.'; msg.classList.add('is-error'); const bad = form.querySelector(':invalid'); if (bad) bad.focus(); return; }
+    if (data.sito_web) { form.reset(); msg.textContent = okText; msg.classList.add('is-ok'); return; }
+    btn.disabled = true; const lbl = btn.textContent; btn.textContent = 'Invio in corso…';
+    try {
+      const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 15000);
+      const r = await fetch(API + endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctl.signal });
+      clearTimeout(to);
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok !== false) { form.reset(); msg.textContent = okText; msg.classList.add('is-ok'); return; }
+      if (r.status === 422 && j.errors) { msg.textContent = Object.values(j.errors).flat().join(' '); msg.classList.add('is-error'); return; }
+      throw new Error('http ' + r.status);
+    } catch (err) {
+      msg.classList.add('is-error');
+      msg.innerHTML = `Al momento non riusciamo a inviare il modulo. Copia il testo e mandalo a <strong>${INFO}</strong>.`;
+      const c = document.createElement('button'); c.type = 'button'; c.className = 'copy-btn'; c.textContent = 'Copia testo';
+      c.addEventListener('click', async () => { if (await copy(`A: ${INFO}\n\n${fallbackText}`)) { c.textContent = 'Copiato ✓'; toast('Testo copiato: incollalo in una email a ' + INFO); } });
+      msg.appendChild(c);
+    } finally { btn.disabled = false; btn.textContent = lbl; }
+  }
+
+  /* Modulo contatti */
+  const form = $('#contactForm');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const data = { nome: d.get('nome'), email: d.get('email'), motivo: d.get('motivo'), messaggio: d.get('messaggio'), privacy: !!d.get('privacy'), sito_web: d.get('sito_web') || '' };
+    sendForm(form, 'contatti', data, `Oggetto: [Sito] ${data.motivo} - ${data.nome}\n\n${data.messaggio}\n\n${data.nome}\n${data.email}`, 'Grazie! Il tuo messaggio è arrivato, ti rispondiamo al più presto.');
+  });
+
+  /* Diventa volontario: finestra con modulo */
+  (function(){
+    const m = $('#vol-modal'), open = $('#volOpen'), vf = $('#volForm'); if (!m || !open) return;
+    const box = $('.act-modal__box', m); let last = null;
+    const show = () => { last = document.activeElement; m.hidden = false; document.body.style.overflow = 'hidden'; setTimeout(() => $('input[name=nome]', vf).focus(), 50); };
+    const hide = () => { m.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); };
+    open.addEventListener('click', show);
+    if (location.hash === '#volontario') show();
+    m.addEventListener('click', e => { if (e.target.closest('[data-close]')) hide(); });
+    document.addEventListener('keydown', e => {
+      if (m.hidden) return;
+      if (e.key === 'Escape') { hide(); return; }
+      if (e.key !== 'Tab') return;
+      const f = [...box.querySelectorAll('button,a[href],input:not([tabindex="-1"]),textarea,select')].filter(x => !x.disabled && x.offsetParent !== null);
+      const first = f[0], lastEl = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+      else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+    });
+    vf.addEventListener('submit', e => {
+      e.preventDefault();
+      const d = new FormData(vf);
+      const disp = d.getAll('disponibilita');
+      const data = { nome: d.get('nome'), cognome: d.get('cognome'), email: d.get('email'), telefono: d.get('telefono') || '', disponibilita: disp, messaggio: d.get('messaggio') || '', privacy: !!d.get('privacy'), sito_web: d.get('sito_web') || '' };
+      sendForm(vf, 'volontari', data, `Oggetto: Candidatura volontario - ${data.nome} ${data.cognome}\n\nNome: ${data.nome} ${data.cognome}\nEmail: ${data.email}\nTelefono: ${data.telefono}\nDisponibilità: ${disp.join(', ') || '-'}\n\n${data.messaggio}`, 'Grazie! Abbiamo ricevuto la tua candidatura: ti contattiamo presto per conoscerci.');
+    });
+  })();
+
+
+  /* Stemma: scheda con la storia di Salza */
+  (function(){
+    const m = $('#storia-modal'), open = $('#crestOpen'); if (!m || !open) return;
+    const box = $('.act-modal__box', m); let last = null;
+    const show = () => { last = document.activeElement; m.hidden = false; document.body.style.overflow = 'hidden'; box.scrollTop = 0; setTimeout(() => box.focus(), 30); };
+    const hide = () => { m.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); };
+    open.addEventListener('click', show);
+    open.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+    if (location.hash === '#storia') show();
+    m.addEventListener('click', e => { if (e.target.closest('[data-close]')) hide(); });
+    document.addEventListener('keydown', e => {
+      if (m.hidden) return;
+      if (e.key === 'Escape') { hide(); return; }
+      if (e.key !== 'Tab') return;
+      const f = [...box.querySelectorAll('button,a[href]')];
+      const first = f[0], lastEl = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === box)) { e.preventDefault(); lastEl.focus(); }
+      else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+    });
+  })();
+
+  $('#year').textContent = new Date().getFullYear();
+
+  /* Stagioni + foglie che cadono */
+  const palettes = {
+    primavera: ['#f7b8cf', '#fbd3e0', '#a6d66b', '#ffffff'],
+    estate: ['#6cb84a', '#a6d66b', '#2c6b43', '#8fcf5e'],
+    autunno: ['#d9772b', '#e8a33d', '#b3461e', '#f2c14e', '#8a4b20'],
+    inverno: ['#ffffff', '#eef4fa', '#dfe9f2']
+  };
+  let season = 'estate';
+  const setSeason = s => {
+    season = s; document.body.dataset.season = s;
+    $$('.seasons button').forEach(b => b.setAttribute('aria-checked', b.dataset.s === s));
+  };
+  $$('.seasons button').forEach(b => b.addEventListener('click', () => setSeason(b.dataset.s)));
+  // stagione reale all'apertura
+  const m = new Date().getMonth();
+  setSeason(m < 2 || m === 11 ? 'inverno' : m < 5 ? 'primavera' : m < 8 ? 'estate' : 'autunno');
+
+  const cv = $('#leaves');
+  if (!cv || reduce) return;
+  const ctx = cv.getContext('2d');
+  let W, H, dpr, parts = [];
+  const resize = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize(); addEventListener('resize', resize);
+  const N = innerWidth < 700 ? 22 : 42;
+  const spawn = (init) => ({
+    x: Math.random() * W, y: init ? Math.random() * H : -20,
+    s: 6 + Math.random() * 10, vy: .4 + Math.random() * .9, sway: Math.random() * 6.28,
+    rot: Math.random() * 6.28, vr: (Math.random() - .5) * .04, c: Math.floor(Math.random() * 10)
+  });
+  for (let i = 0; i < N; i++) parts.push(spawn(true));
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) requestAnimationFrame(tick); }).observe(cv);
+  function leaf(p, col) {
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = col;
+    if (season === 'inverno') { ctx.globalAlpha = .9; ctx.beginPath(); ctx.arc(0, 0, p.s * .28, 0, 6.28); ctx.fill(); }
+    else if (season === 'primavera' && p.c % 2) { ctx.beginPath(); ctx.ellipse(0, 0, p.s * .45, p.s * .3, 0, 0, 6.28); ctx.fill(); }
+    else {
+      ctx.beginPath(); ctx.moveTo(0, -p.s);
+      ctx.quadraticCurveTo(p.s * .7, 0, 0, p.s); ctx.quadraticCurveTo(-p.s * .7, 0, 0, -p.s); ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,.15)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, -p.s); ctx.lineTo(0, p.s); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function tick() {
+    if (!visible) return;
+    ctx.clearRect(0, 0, W, H);
+    const pal = palettes[season], wind = mx * 1.2;
+    parts.forEach((p, i) => {
+      p.sway += .02; p.y += p.vy * (season === 'inverno' ? .7 : 1);
+      p.x += Math.sin(p.sway) * .8 + wind; p.rot += p.vr;
+      if (p.y > H + 20 || p.x < -40 || p.x > W + 40) parts[i] = spawn(false);
+      leaf(p, pal[p.c % pal.length]);
+    });
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
