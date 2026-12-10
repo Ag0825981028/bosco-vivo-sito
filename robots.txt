@@ -1,3 +1,4 @@
+# Pubblicato automaticamente da GitHub
 User-agent: *
 Allow: /
 Sitemap: https://boscovivosalzairpina.it/sitemap.xml
