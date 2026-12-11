@@ -344,3 +344,5 @@ dd a,.contact__list a,.footer p a{overflow-wrap:anywhere}
 .storia__fonti ul{gap:.4rem}
 .storia__fonti li{font-size:.88rem;background:none;padding:.2rem 0 .2rem 1.4rem}
 .storia__fonti li::before{content:"📜";left:0;top:.2rem;font-size:.8rem}
+
+.runts-hint{display:block;margin-top:.35rem;font-size:.8rem;line-height:1.4;color:var(--muted,#5f6b5f);font-weight:400}
