@@ -169,6 +169,12 @@
   let toastT; const toast = t => { toastEl.textContent = t; toastEl.classList.add('is-on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('is-on'), 3800); };
   const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); return ok; } };
 
+  /* Link al registro RUNTS: copia il codice fiscale da incollare nella ricerca */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-copy-cf]'); if (!a) return;
+    copy(a.dataset.copyCf).then(ok => { if (ok) toast(`Codice fiscale ${a.dataset.copyCf} copiato: incollalo nel campo "Codice Fiscale" e premi Cerca enti`); });
+  });
+
   /* Link email: oltre ad aprire la posta, copiano l'indirizzo */
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="mailto:"]'); if (!a) return;
