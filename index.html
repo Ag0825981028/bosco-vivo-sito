@@ -46,6 +46,7 @@
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
+  <div class="avviso" id="avviso" role="status" hidden><p class="avviso__testo"></p><button type="button" class="avviso__chiudi" aria-label="Chiudi l'avviso">✕</button></div>
   <div class="nav__inner">
     <a href="#top" class="brand" aria-label="Bosco Vivo, torna all'inizio">
       <img src="assets/img/logo-96.webp" width="44" height="44" alt="">
@@ -91,7 +92,7 @@
       <span>di un paese,</span>
       <span class="accent">la linfa di una comunità.</span>
     </h1>
-    <p class="hero__lead reveal">Bosco Vivo valorizza, tutela e promuove il territorio irpino: le sue tradizioni, i suoi sapori, la sua storia e le persone che lo rendono vivo.</p>
+    <p class="hero__lead reveal" id="heroLead">Bosco Vivo valorizza, tutela e promuove il territorio irpino: le sue tradizioni, i suoi sapori, la sua storia e le persone che lo rendono vivo.</p>
     <div class="hero__cta reveal">
       <a href="#partecipa" class="btn btn--primary">Unisciti a noi</a>
       <a href="#attivita" class="btn btn--light">Cosa facciamo</a>
@@ -328,7 +329,7 @@
   <div class="wrap">
     <p class="eyebrow reveal">Eventi</p>
     <h2 class="reveal">Il calendario del paese.</h2>
-    <p class="lead reveal">Le nostre iniziative e gli appuntamenti della tradizione salzese, stagione dopo stagione.</p>
+    <p class="lead reveal" id="eventsLead">Le nostre iniziative e gli appuntamenti della tradizione salzese, stagione dopo stagione.</p>
 
     <div class="tabs reveal" role="tablist" aria-label="Filtra gli eventi">
       <button role="tab" aria-selected="true" data-f="tutti">Tutti</button>
@@ -422,7 +423,7 @@
       </article>
     </div>
 
-    <div class="faq reveal">
+    <div class="faq reveal" id="faq">
       <h3>Domande frequenti</h3>
       <details><summary>Quando va pagata la quota?</summary><p>La quota vale per l'anno solare e va versata entro 90 giorni dall'inizio dell'anno. Senza il pagamento si decade dalla qualità di socio.</p></details>
       <details><summary>Se la domanda viene respinta?</summary><p>Il rigetto è sempre motivato e comunicato all'interessato, che può chiedere che sull'appello si pronunci l'Assemblea dei soci.</p></details>
