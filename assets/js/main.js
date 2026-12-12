@@ -222,6 +222,17 @@
     }
   })();
 
+  /* Contatore visite interno (gestionale di Bosco Vivo): nessun cookie, nessun servizio esterno.
+     Un codice casuale vale solo per questa scheda del browser e serve a contare chi ha il sito aperto. */
+  (() => {
+    let id = null, nuova = false;
+    try { id = sessionStorage.getItem('bv-visita'); } catch {}
+    if (!id) { id = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); nuova = true; try { sessionStorage.setItem('bv-visita', id); } catch {} }
+    const manda = tipo => { try { fetch(API + 'visita', { method: 'POST', body: JSON.stringify({ id, tipo }), keepalive: true, mode: 'cors', credentials: 'omit' }).catch(() => {}); } catch {} };
+    manda(nuova ? 'visita' : 'pagina');
+    setInterval(() => { if (document.visibilityState === 'visible') manda('ping'); }, 60000);
+  })();
+
   /* Link al registro RUNTS: copia il codice fiscale da incollare nella ricerca */
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-copy-cf]'); if (!a) return;
