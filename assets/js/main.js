@@ -169,6 +169,59 @@
   let toastT; const toast = t => { toastEl.textContent = t; toastEl.classList.add('is-on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('is-on'), 3800); };
   const copy = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); return ok; } };
 
+  /* Contenuti gestiti dal gestionale (modulo Sito): avviso, testi, eventi, domande frequenti.
+     Se il gestionale non risponde restano i testi scritti nella pagina. */
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const linkOk = u => /^(https?:\/\/|#|mailto:)/i.test(String(u || ''));
+  const linkHtml = (l, cls) => l && linkOk(l.url) ? `<a class="${cls}" href="${esc(l.url)}"${/^https?:/i.test(l.url) && !l.url.includes('boscovivosalzairpina.it') ? ' target="_blank" rel="noopener"' : ''}>${esc(l.testo)}</a>` : '';
+  (async () => {
+    let d;
+    try {
+      const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 8000);
+      const r = await fetch(API + 'sito', { headers: { 'Accept': 'application/json' }, signal: ctl.signal });
+      clearTimeout(to);
+      if (!r.ok) return;
+      d = await r.json();
+    } catch { return; }
+
+    const av = $('#avviso');
+    if (av && d.avviso && d.avviso.testo) {
+      const chiave = 'bv-avviso-chiuso', firma = d.avviso.testo;
+      let chiuso = null; try { chiuso = sessionStorage.getItem(chiave); } catch {}
+      if (chiuso !== firma) {
+        $('.avviso__testo', av).innerHTML = `<span>${esc(d.avviso.testo)}</span> ${linkHtml(d.avviso.link, 'avviso__link')}`;
+        av.hidden = false;
+        $('.avviso__chiudi', av).addEventListener('click', () => { av.hidden = true; try { sessionStorage.setItem(chiave, firma); } catch {} });
+      }
+    }
+    if (d.presentazione && $('#heroLead')) $('#heroLead').textContent = d.presentazione;
+    if (d.eventi_intro && $('#eventsLead')) $('#eventsLead').textContent = d.eventi_intro;
+
+    const list = $('#eventsList');
+    if (list && Array.isArray(d.eventi)) {
+      list.innerHTML = d.eventi.length ? d.eventi.map(e => `
+      <article class="event is-in${e.in_preparazione ? ' event--todo' : ''}" data-cat="${e.categoria === 'tradizione' ? 'tradizione' : 'nostri'}">
+        <div class="event__date"><span>${esc(e.quando && e.quando[0])}</span><strong>${esc(e.quando && e.quando[1])}</strong></div>
+        <div class="event__body">
+          <span class="tag${e.categoria === 'tradizione' ? '' : ' tag--us'}">${esc(e.etichetta)}</span>
+          <h3>${esc(e.titolo)}</h3>
+          ${e.descrizione ? `<p>${esc(e.descrizione)}</p>` : ''}
+        </div>
+        ${linkHtml(e.link, 'event__cta')}
+      </article>`).join('') : '<p class="events__vuoto">Nessun appuntamento in programma in questo momento: torna a trovarci presto.</p>';
+      const sel = $('.tabs [role=tab][aria-selected=true]');
+      if (sel && sel.dataset.f !== 'tutti') sel.click();
+    }
+
+    const faq = $('#faq');
+    if (faq && Array.isArray(d.domande) && d.domande.length) {
+      const titolo = $('h3', faq);
+      faq.innerHTML = '';
+      if (titolo) faq.appendChild(titolo);
+      faq.insertAdjacentHTML('beforeend', d.domande.map(q => `<details><summary>${esc(q.domanda)}</summary><p>${esc(q.risposta).replace(/\n/g, '<br>')}</p></details>`).join(''));
+    }
+  })();
+
   /* Link al registro RUNTS: copia il codice fiscale da incollare nella ricerca */
   document.addEventListener('click', e => {
     const a = e.target.closest('a[data-copy-cf]'); if (!a) return;
