@@ -118,3 +118,4 @@
 @media (prefers-reduced-motion:reduce){.st-fig img{transition:none}.st-fig a:hover img{transform:none}}
 .st-grid>*,.st-media>*,.st-mosaic>*,.st-strip>*{min-width:0}
 .st-fig--portrait a{aspect-ratio:4/5}
+.st-fig--stemma img{background:#fff;object-fit:contain;padding:.75rem}
