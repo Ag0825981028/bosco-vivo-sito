@@ -1,8 +1,8 @@
 // Assistente virtuale di Bosco Vivo per i visitatori del sito.
-// Usa il servizio del gestionale quando è configurato (BV_ASSISTENTE_URL);
+// Usa il servizio pubblico del gestionale (sovrascrivibile con BV_ASSISTENTE_URL);
 // altrimenti, o se il servizio non risponde, risponde con le informazioni pubbliche qui sotto.
 (() => {
-  const API = window.BV_ASSISTENTE_URL || '';
+  const API = window.BV_ASSISTENTE_URL || 'https://gestione.boscovivosalzairpina.it/api/assistente-pubblico';
   const HOME = /\/(index\.html)?$/.test(location.pathname) ? '' : './';
   const MAIL = 'info@boscovivosalzairpina.it';
   const MAX_LEN = 1000, MAX_TURNS = 10;
@@ -113,7 +113,7 @@
     busy = true;
     sendBtn.disabled = true;
     const wait = add('bot', '<span class="bva__dots" aria-label="Sto scrivendo"><i></i><i></i><i></i></span>');
-    let html = null;
+    let html = null, reply = null;
     if (API) {
       try {
         const ctl = new AbortController();
@@ -121,19 +121,19 @@
         const r = await fetch(API, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ messages: history, page: location.pathname }),
+          body: JSON.stringify({ messages: history, page: location.origin + location.pathname }),
           signal: ctl.signal,
           credentials: 'omit'
         });
         clearTimeout(t);
         if (r.status === 429) html = `Hai fatto molte domande in poco tempo. Riprova tra qualche minuto, oppure scrivici a <a href="mailto:${MAIL}">${MAIL}</a>.`;
-        else if (r.ok) { const j = await r.json(); if (j && typeof j.reply === 'string' && j.reply.trim()) html = fmt(j.reply.trim()); }
+        else if (r.ok) { const j = await r.json(); if (j && typeof j.reply === 'string' && j.reply.trim()) { reply = j.reply.trim(); html = fmt(reply); } }
       } catch (e) { /* servizio non raggiungibile: si usano le risposte locali */ }
     }
     if (!html) html = local(q);
     wait.remove();
     add('bot', html);
-    history.push({ role: 'assistant', content: html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() });
+    history.push({ role: 'assistant', content: reply || html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() });
     busy = false;
     sendBtn.disabled = false;
     input.focus();
