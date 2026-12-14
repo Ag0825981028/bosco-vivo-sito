@@ -13,7 +13,7 @@
       img.src = a.href;
       img.alt = t ? t.alt : '';
       const fc = a.closest('figure') && a.closest('figure').querySelector('figcaption');
-      cap.textContent = fc ? fc.textContent : (t ? t.alt : '');
+      cap.textContent = (fc ? fc.textContent : (t ? t.alt : '')) + ' · Biblioteca comunale «A. Manzoni»';
     };
     const open = n => { last = document.activeElement; show(n); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.st-lb__x').focus(); };
     const close = () => { lb.hidden = true; document.body.style.overflow = ''; img.removeAttribute('src'); if (last) last.focus(); };
