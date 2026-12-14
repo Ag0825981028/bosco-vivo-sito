@@ -33,7 +33,8 @@
   const esc = t => t.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // risposta del servizio: testo semplice, con link resi cliccabili solo se puntano ai nostri siti
   const fmt = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>')
-    .replace(/(https:\/\/(?:gestione\.)?boscovivosalzairpina\.it[^\s<]*)/g, '<a href="$1">$1</a>');
+    .replace(/(https:\/\/(?:gestione\.)?boscovivosalzairpina\.it[^\s<]*?)(?=[.,;:!?)]*(?:\s|<|$))/g, '<a href="$1">$1</a>')
+    .replace(/\b((?:info|segreteria)@boscovivosalzairpina\.it)\b/g, '<a href="mailto:$1">$1</a>');
 
   let box, log, form, input, sendBtn, opener = null, history = [], busy = false;
 
