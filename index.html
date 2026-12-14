@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon-180.png">
 <link rel="manifest" href="site.webmanifest">
 <script>try{var f=localStorage.getItem("bv-fs");if(f)document.documentElement.style.fontSize=f+"%"}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css?v=20261214i">
+<link rel="stylesheet" href="assets/css/style.css?v=20261214k">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -245,12 +245,57 @@
 </div>
 
 <!-- ============ NUMERI ============ -->
-<section class="numbers" aria-label="Salza Irpina in numeri">
+<section class="numbers" aria-labelledby="salza-num-title">
+  <h2 class="sr-only" id="salza-num-title">Salza Irpina in numeri</h2>
   <div class="wrap numbers__grid">
     <div class="num reveal"><strong data-count="547">0</strong><span>metri sul livello del mare</span></div>
     <div class="num reveal"><strong data-count="4.96" data-dec="2">0</strong><span>km² di territorio</span></div>
-    <div class="num reveal"><strong data-count="726">0</strong><span>abitanti (ISTAT 2024)</span></div>
+    <div class="num reveal"><strong data-count="727">0</strong><span>abitanti (ISTAT, 1° gennaio 2026)</span></div>
     <div class="num reveal"><strong data-count="20" data-suffix=" €">0</strong><span>quota annuale per essere soci</span></div>
+  </div>
+</section>
+
+<!-- ============ NUMERI COMUNITÀ MONTANA ============ -->
+<section class="numbers numbers--cm" aria-labelledby="cm-title">
+  <div class="wrap">
+    <h2 class="numbers__title" id="cm-title">La Comunità montana Terminio Cervialto in numeri</h2>
+    <div class="numbers__grid">
+      <div class="num reveal"><strong data-count="18">0</strong><span>comuni, con sede a Montella</span></div>
+      <div class="num reveal"><strong data-count="43725">0</strong><span>abitanti (ISTAT, 1° gennaio 2026)</span></div>
+      <div class="num reveal"><strong data-count="562.81" data-dec="2">0</strong><span>km² di territorio</span></div>
+      <div class="num reveal"><strong data-count="78">0</strong><span>abitanti per km²</span></div>
+    </div>
+    <details class="cm-comuni">
+      <summary>Vedi i 18 comuni, con abitanti e superficie</summary>
+      <div class="cm-comuni__scroll">
+      <table>
+        <caption class="sr-only">Comuni della Comunità montana Terminio Cervialto</caption>
+        <thead><tr><th scope="col">Comune</th><th scope="col">Abitanti</th><th scope="col">km²</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Bagnoli Irpino</th><td>2.990</td><td>68,80</td></tr>
+          <tr><th scope="row">Calabritto</th><td>2.096</td><td>56,33</td></tr>
+          <tr><th scope="row">Caposele</th><td>3.185</td><td>41,28</td></tr>
+          <tr><th scope="row">Cassano Irpino</th><td>959</td><td>13,07</td></tr>
+          <tr><th scope="row">Castelfranci</th><td>1.666</td><td>11,69</td></tr>
+          <tr><th scope="row">Castelvetere sul Calore</th><td>1.454</td><td>17,17</td></tr>
+          <tr><th scope="row">Chiusano di San Domenico</th><td>2.055</td><td>24,60</td></tr>
+          <tr><th scope="row">Montella <span>(sede)</span></th><td>7.137</td><td>82,95</td></tr>
+          <tr><th scope="row">Montemarano</th><td>2.520</td><td>34,01</td></tr>
+          <tr><th scope="row">Nusco</th><td>3.783</td><td>53,60</td></tr>
+          <tr class="is-salza"><th scope="row">Salza Irpina</th><td>727</td><td>4,96</td></tr>
+          <tr><th scope="row">San Mango sul Calore</th><td>1.104</td><td>14,59</td></tr>
+          <tr><th scope="row">Santa Lucia di Serino</th><td>1.342</td><td>3,93</td></tr>
+          <tr><th scope="row">Santo Stefano del Sole</th><td>2.046</td><td>10,78</td></tr>
+          <tr><th scope="row">Senerchia</th><td>708</td><td>32,03</td></tr>
+          <tr><th scope="row">Serino</th><td>6.563</td><td>52,50</td></tr>
+          <tr><th scope="row">Sorbo Serpico</th><td>512</td><td>8,10</td></tr>
+          <tr><th scope="row">Volturara Irpina</th><td>2.878</td><td>32,42</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Totale</th><td>43.725</td><td>562,81</td></tr></tfoot>
+      </table>
+      </div>
+    </details>
+    <p class="numbers__src">Fonti: <a href="https://www.cmterminiocervialto.it/il-territorio-dal-terminio-al-cervialto/" target="_blank" rel="noopener">Comunità montana Terminio Cervialto</a> per l'elenco dei comuni; <a href="https://www.tuttitalia.it/campania/provincia-di-avellino/53-comuni/popolazione/" target="_blank" rel="noopener">dati ISTAT</a> al 1° gennaio 2026 (stima) per abitanti e superficie.</p>
   </div>
 </section>
 
@@ -339,7 +384,7 @@
       <p>Il terremoto del 23 novembre 1980 colpì duramente Salza. Il 9 novembre 2005 il Comune ha ricevuto un'onorificenza per la dignità, lo spirito di sacrificio e l'impegno civile della comunità nella ricostruzione: un «mirabile esempio di valore civico ed altissimo senso di abnegazione».</p>
 
       <h4>Oggi</h4>
-      <p>Salza Irpina conta circa 726 abitanti (ISTAT 2024) e fa parte della Comunità montana Terminio Cervialto. La festa più sentita è quella della Madonna delle Grazie, la seconda domenica di settembre, che riporta in paese anche gli emigrati. In autunno ci sono le sagre della castagna e del fungo porcino.</p>
+      <p>Salza Irpina conta circa 727 abitanti (ISTAT, 1° gennaio 2026) e fa parte della Comunità montana Terminio Cervialto. La festa più sentita è quella della Madonna delle Grazie, la seconda domenica di settembre, che riporta in paese anche gli emigrati. In autunno ci sono le sagre della castagna e del fungo porcino.</p>
 
       <div class="storia__fonti">
         <h4>Fonti</h4>
