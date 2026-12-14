@@ -156,7 +156,8 @@
       '<span class="a11y-sep" aria-hidden="true"></span>' : '') +
     '<button type="button" class="a11y-btn a11y-a" data-a11y="smaller" aria-label="Riduci il testo">A−</button>' +
     '<span class="a11y-size" data-a11y-size aria-hidden="true">100%</span>' +
-    '<button type="button" class="a11y-btn a11y-a a11y-a--big" data-a11y="bigger" aria-label="Ingrandisci il testo">A+</button>';
+    '<button type="button" class="a11y-btn a11y-a a11y-a--big" data-a11y="bigger" aria-label="Ingrandisci il testo">A+</button>' +
+    (window.BV_ASSISTENTE ? '<span class="a11y-sep" aria-hidden="true"></span><button type="button" class="a11y-btn a11y-ask" data-a11y="ask" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.5 3.4 6L4.5 21l4.3-2.3c1 .2 2.1.3 3.2.3 5.5 0 10-3.6 10-8s-4.5-8-10-8Zm-1 12v-2h2v2h-2Zm2.1-4.3-.6.5c-.4.3-.5.6-.5 1.1h-2c0-1 .3-1.7 1-2.2l.8-.6c.3-.2.4-.5.4-.8 0-.6-.5-1-1.2-1-.7 0-1.2.4-1.3 1.1l-2-.2C7.9 7.1 9.6 6 11.4 6 13.4 6 15 7.1 15 9c0 .7-.3 1.3-.9 1.7Z"/></svg><span>Assistente</span></button>' : '');
 
   const render = () => {
     document.querySelectorAll('[data-a11y="read"]').forEach(b => {
@@ -180,6 +181,7 @@
       else if (k === 'next') skip(1);
       else if (k === 'bigger') step(1);
       else if (k === 'smaller') step(-1);
+      else if (k === 'ask') window.BV_ASSISTENTE.open(b);
     });
   });
 
