@@ -25,6 +25,7 @@
 .st-ch--alt{background:var(--cream)}
 .st-ch--dark{background:#173a26;color:#dfe9e1}
 .st-ch--dark h2,.st-ch--dark h3{color:#fff}
+.st-ch--dark h2 em{color:var(--leaf-2)}
 .st-ch--dark a{color:var(--leaf-2)}
 .st-ch--dark .st-num{color:rgba(166,214,107,.35)}
 .st-ch--dark .st-fig figcaption{color:#b9cbbd}
