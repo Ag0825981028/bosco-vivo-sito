@@ -486,3 +486,6 @@ h1,h2,h3{hyphens:auto;-webkit-hyphens:auto}
 .numbers__src{margin:1.5rem 0 0;font-size:.9rem;opacity:.85;position:relative}
 .numbers__src a{color:#fff;text-decoration:underline}
 .numbers__title{max-width:none;hyphens:manual;-webkit-hyphens:manual}
+.numbers__cm{position:relative;margin-top:2.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.18);font-size:1.05rem;line-height:1.6}
+.numbers__cm strong{color:var(--gold);font-family:var(--serif);font-size:1.25em}
+.numbers__cm a{color:#fff;opacity:.8;font-size:.85em;text-decoration:underline}
