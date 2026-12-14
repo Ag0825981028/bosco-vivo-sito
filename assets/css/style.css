@@ -363,3 +363,9 @@ dd a,.contact__list a,.footer p a{overflow-wrap:anywhere}
 .ricerca li strong{color:var(--ink)}
 .ricerca__fonte,.timeline__fonte{margin:.9rem 0 0;font-size:.8rem;line-height:1.5;color:var(--muted)}
 .timeline__fonte{margin:0 0 0 2rem}
+
+.ricerca__foto{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.75rem;margin:1.1rem 0 0}
+.ricerca__foto figure{margin:0}
+.ricerca__foto img{width:100%;height:150px;object-fit:cover;border-radius:10px;display:block;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.ricerca__foto figcaption{font-size:.78rem;line-height:1.35;color:var(--muted);margin-top:.35rem}
+.ricerca__foto-fonte{grid-column:1/-1;margin:0;font-size:.75rem;color:var(--muted);font-style:italic}
