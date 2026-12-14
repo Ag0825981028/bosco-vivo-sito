@@ -369,3 +369,5 @@ dd a,.contact__list a,.footer p a{overflow-wrap:anywhere}
 .ricerca__foto img{width:100%;height:150px;object-fit:cover;border-radius:10px;display:block;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .ricerca__foto figcaption{font-size:.78rem;line-height:1.35;color:var(--muted);margin-top:.35rem}
 .ricerca__foto-fonte{grid-column:1/-1;margin:0;font-size:.75rem;color:var(--muted);font-style:italic}
+.ricerca__cta{grid-column:1/-1;justify-self:start;margin-top:.4rem;font-size:.95rem;padding:.75em 1.3em}
+.storia__full{margin:0 0 1.2rem}
