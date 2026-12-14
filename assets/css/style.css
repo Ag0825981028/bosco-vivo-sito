@@ -354,3 +354,12 @@ dd a,.contact__list a,.footer p a{overflow-wrap:anywhere}
 .storia__fonti li::before{content:"📜";left:0;top:.2rem;font-size:.8rem}
 
 .runts-hint{display:block;margin-top:.35rem;font-size:.8rem;line-height:1.4;color:var(--muted,#5f6b5f);font-weight:400}
+
+.ricerca{margin-top:1.6rem;padding:1.3rem 1.4rem;border-radius:18px;background:var(--paper);border:1px solid rgba(123,79,42,.18);box-shadow:0 10px 30px -18px rgba(28,42,33,.35)}
+.ricerca__kicker{margin:0;font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+.ricerca h3{margin:.25rem 0 .7rem}
+.ricerca ul{margin:0;padding-left:1.1rem;display:grid;gap:.55rem}
+.ricerca li{color:var(--muted);font-size:.96rem;line-height:1.55}
+.ricerca li strong{color:var(--ink)}
+.ricerca__fonte,.timeline__fonte{margin:.9rem 0 0;font-size:.8rem;line-height:1.5;color:var(--muted)}
+.timeline__fonte{margin:0 0 0 2rem}

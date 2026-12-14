@@ -315,6 +315,7 @@
     open.addEventListener('click', show);
     open.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
     if (location.hash === '#storia') show();
+    document.addEventListener('click', e => { const a = e.target.closest('a[href="#storia"]'); if (a) { e.preventDefault(); show(); } });
     m.addEventListener('click', e => { if (e.target.closest('[data-close]')) hide(); });
     document.addEventListener('keydown', e => {
       if (m.hidden) return;
