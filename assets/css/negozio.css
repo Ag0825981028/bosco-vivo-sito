@@ -1,0 +1,126 @@
+/* Pagina «La Bottega di Bosco Vivo» (negozio online, anteprima) */
+.ng-body{background:var(--paper)}
+.ng-riservata{position:relative;z-index:2;margin:0;background:var(--terra);color:#fff;text-align:center;font-size:.9rem;padding:.45rem 1rem;font-weight:600}
+.ng-hero .ng-riservata{position:absolute;top:64px;left:0;right:0}
+.ng-riservata strong{letter-spacing:.08em;text-transform:uppercase;margin-right:.4rem}
+
+.ng-hero{position:relative;min-height:min(86vh,740px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#12301f}
+.ng-hero__monti{position:absolute;inset:auto 0 0 0;width:100%;height:70%}
+.ng-hero__veil{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 15%,rgba(242,193,78,.28),transparent 55%),linear-gradient(180deg,rgba(18,48,31,0) 30%,rgba(18,48,31,.85) 100%)}
+.ng-hero__in{position:relative;padding:11rem 0 4rem;display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:end}
+.ng-hero__kick{text-transform:uppercase;letter-spacing:.2em;font-size:.8rem;font-weight:700;color:var(--gold);margin:0 0 1rem}
+.ng-hero h1{font-size:clamp(2.6rem,8vw,6rem);line-height:.98;color:#fff;margin:0 0 1.2rem;letter-spacing:-.02em}
+.ng-hero h1 em{color:var(--leaf-2)}
+.ng-hero__sub{font-size:clamp(1.05rem,2vw,1.3rem);max-width:46ch;color:#e9f0ea;margin:0 0 1.6rem}
+.ng-hero__cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.ng-hero .btn--ghost{color:#fff}
+.ng-hero .btn--ghost:hover{background:rgba(255,255,255,.12)}
+.ng-sigillo{justify-self:end;width:min(260px,60vw);aspect-ratio:1;border-radius:50%;border:2px dashed rgba(242,193,78,.7);display:grid;place-items:center;text-align:center;padding:2rem;font-family:var(--serif);color:#fbeec8;transform:rotate(-8deg);background:rgba(18,48,31,.35);backdrop-filter:blur(3px)}
+.ng-sigillo b{display:block;font-size:2.6rem;line-height:1;color:var(--gold)}
+.ng-sigillo span{font-size:.95rem;letter-spacing:.06em}
+
+.ng-toc{position:sticky;top:64px;z-index:40;background:rgba(255,253,247,.94);backdrop-filter:blur(10px);border-bottom:1px solid #ece4cf}
+.ng-toc__in{display:flex;gap:.4rem;overflow-x:auto;padding:.7rem 3vw;scrollbar-width:none;width:min(1280px,100%);margin:auto;align-items:center}
+.ng-toc__in::-webkit-scrollbar{display:none}
+.ng-chip{flex:0 0 auto;font:inherit;font-size:.85rem;font-weight:600;color:var(--forest);padding:.4rem .85rem;border-radius:999px;border:1px solid #e2d8bf;background:#fff;cursor:pointer;transition:background .2s,color .2s}
+.ng-chip:hover{background:#eaf5e0;border-color:var(--forest-2)}
+.ng-chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+
+.ng-intro{padding:4rem 0 1rem}
+.ng-drop{font-family:var(--serif);font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.6;max-width:62ch;margin:0 auto;color:var(--ink)}
+.ng-drop::first-letter{float:left;font-size:3.6em;line-height:.85;padding:.08em .12em 0 0;color:var(--terra);font-weight:700}
+
+.ng-sez{padding:clamp(3rem,7vw,5.5rem) 0;scroll-margin-top:120px}
+.ng-sez--alt{background:var(--cream)}
+.ng-sez--dark{background:#173a26;color:#dfe9e1}
+.ng-sez--dark h2,.ng-sez--dark h3{color:#fff}
+.ng-sez--dark h2 em{color:var(--leaf-2)}
+.ng-sez h2{max-width:none;font-size:clamp(1.9rem,3.6vw,2.8rem)}
+.ng-num{font-family:var(--serif);font-size:4.2rem;line-height:1;font-weight:700;color:rgba(217,119,43,.28);margin:0 0 .3rem}
+
+.ng-principi{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2rem}
+.ng-principio{background:#fff;border:1px solid #ece4cf;border-radius:var(--radius);padding:1.6rem}
+.ng-principio h3{margin:.4rem 0 .5rem}
+.ng-principio p{margin:0;color:var(--muted)}
+.ng-principio svg{width:44px;height:44px}
+
+.ng-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;margin-top:2rem}
+.ng-card{display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid #ece4cf;box-shadow:0 14px 34px -24px rgba(20,50,30,.55);transition:transform .3s,box-shadow .3s}
+.ng-card:hover{transform:translateY(-4px);box-shadow:0 22px 44px -22px rgba(20,50,30,.6)}
+.ng-card[hidden]{display:none}
+.ng-etichetta{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:var(--fondo,#f3ead3)}
+.ng-etichetta svg{width:58%;height:auto}
+.ng-etichetta::after{content:"";position:absolute;inset:10px;border:1.5px solid rgba(255,255,255,.55);border-radius:14px;pointer-events:none}
+.ng-bollino{position:absolute;top:16px;left:16px;background:#fff;color:var(--terra);font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .6rem;border-radius:999px}
+.ng-pezzi{position:absolute;bottom:16px;right:16px;background:rgba(18,48,31,.85);color:#fff;font-size:.75rem;padding:.2rem .6rem;border-radius:999px}
+.ng-card__corpo{padding:1.2rem 1.3rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.ng-origine{font-size:.75rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:var(--terra);margin:0 0 .35rem}
+.ng-card h3{font-size:1.3rem;margin:0 0 .45rem}
+.ng-card p{font-size:.95rem;color:var(--muted);margin:0 0 1rem}
+.ng-card__piede{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.ng-prezzo{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--forest)}
+.ng-prezzo small{font-family:var(--sans);font-size:.75rem;font-weight:500;color:var(--muted);display:block}
+.ng-aggiungi{white-space:nowrap;background:var(--forest);color:#fff;border:2px solid var(--forest)}
+.ng-aggiungi:hover{background:#eaf5e0;color:var(--forest);border-color:var(--forest-2)}
+.ng-aggiungi.is-ok{background:var(--leaf);border-color:var(--leaf);color:#12301f}
+
+.ng-passi{list-style:none;padding:0;margin:2rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;counter-reset:p}
+.ng-passi li{counter-increment:p;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:1.3rem}
+.ng-passi li::before{content:counter(p,decimal-leading-zero);display:block;font-family:var(--serif);font-size:2.2rem;font-weight:700;color:var(--gold);line-height:1;margin-bottom:.5rem}
+.ng-passi h3{font-size:1.1rem;margin:0 0 .3rem}
+.ng-passi p{margin:0;font-size:.95rem;color:#c6d6c8}
+
+.ng-duo{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1rem}
+.ng-box{background:#fff;border:1px solid #ece4cf;border-radius:var(--radius);padding:1.8rem}
+.ng-box--socio{background:linear-gradient(135deg,#eaf5e0,#fff)}
+.ng-box--5x{background:linear-gradient(135deg,#fff3d6,#fff)}
+.ng-box h3{font-size:1.5rem}
+.ng-qr{display:flex;gap:1.2rem;align-items:center}
+.ng-qr img{width:120px;height:120px;border-radius:10px;background:#fff;padding:6px;border:1px solid #ece4cf}
+.ng-cf{font-family:var(--serif);font-size:1.8rem;font-weight:700;letter-spacing:.06em;color:var(--forest)}
+.ng-nota{font-size:.88rem;color:var(--muted)}
+
+/* Carrello */
+.ng-cesto-btn{position:fixed;right:1.2rem;bottom:3.4rem;z-index:61;display:flex;align-items:center;gap:.5rem;background:var(--forest);color:#fff;border:2px solid var(--gold);border-radius:999px;padding:.8rem 1.2rem;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 14px 30px -10px rgba(18,48,31,.7)}
+.ng-cesto-btn:hover{background:#eaf5e0;color:var(--forest);border-color:var(--forest-2)}
+.ng-cesto-btn svg{width:22px;height:22px;fill:currentColor}
+.ng-cesto-btn b{background:var(--gold);color:#12301f;border-radius:999px;min-width:1.6em;padding:0 .4em;text-align:center}
+.ng-cesto-btn.is-salto{animation:ng-salto .5s}
+@keyframes ng-salto{30%{transform:scale(1.12)}}
+.ng-cesto{border:0;padding:0;margin:0 0 0 auto;height:100%;max-height:none;width:min(440px,100vw);background:var(--paper);box-shadow:-20px 0 50px rgba(0,0,0,.25)}
+.ng-cesto::backdrop{background:rgba(10,20,14,.55)}
+.ng-cesto__in{display:flex;flex-direction:column;height:100%;padding:1.4rem}
+.ng-cesto__testa{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ece4cf;padding-bottom:.8rem}
+.ng-cesto__testa h2{font-size:1.6rem;margin:0}
+.ng-x{background:#fff;border:1px solid #e2d8bf;border-radius:50%;width:2.4rem;height:2.4rem;font-size:1.3rem;cursor:pointer;color:var(--forest)}
+.ng-x:hover{background:#eaf5e0;border-color:var(--forest-2)}
+.ng-righe{list-style:none;margin:0;padding:.6rem 0;overflow:auto;flex:1}
+.ng-righe li{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;padding:.8rem 0;border-bottom:1px dashed #e2d8bf}
+.ng-righe .nome{font-weight:700;color:var(--forest)}
+.ng-righe .sub{font-size:.85rem;color:var(--muted)}
+.ng-qta{display:flex;align-items:center;gap:.3rem}
+.ng-qta button{width:2rem;height:2rem;border-radius:50%;border:1px solid #e2d8bf;background:#fff;cursor:pointer;font-weight:700;color:var(--forest)}
+.ng-qta button:hover{background:#eaf5e0;border-color:var(--forest-2)}
+.ng-vuoto{color:var(--muted);font-style:italic;padding:1rem 0}
+.ng-totale{display:flex;justify-content:space-between;font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--forest);padding:.8rem 0;border-top:1px solid #ece4cf}
+.ng-modulo{display:grid;gap:.6rem}
+.ng-modulo label{font-size:.85rem;font-weight:600;color:var(--forest);display:grid;gap:.2rem}
+.ng-modulo input,.ng-modulo select,.ng-modulo textarea{font:inherit;font-size:1rem;padding:.55rem .7rem;border:1px solid #d8c9a3;border-radius:10px;background:#fff;width:100%}
+.ng-modulo .btn{justify-content:center}
+
+@media (max-width:900px){
+  .ng-hero__in{grid-template-columns:1fr}
+  .ng-sigillo{display:none}
+  .ng-principi,.ng-duo{grid-template-columns:1fr}
+  .ng-passi{grid-template-columns:1fr 1fr}
+  .ng-toc{top:60px}
+}
+@media (max-width:520px){
+  .ng-passi{grid-template-columns:1fr}
+  .ng-hero__in{padding:12rem 0 2.5rem}
+  .ng-cesto-btn{bottom:6rem;right:.8rem}
+  .ng-qr{flex-direction:column;align-items:flex-start}
+  .ng-cesto-btn span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.ng-card,.ng-cesto-btn{transition:none;animation:none}.ng-card:hover{transform:none}}
+.ng-body .footer{padding:2rem 0}.ng-body .footer a{color:#c6d6c8}
