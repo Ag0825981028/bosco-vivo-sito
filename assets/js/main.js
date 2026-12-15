@@ -278,32 +278,8 @@
     sendForm(form, 'contatti', data, `Oggetto: [Sito] ${data.motivo} - ${data.nome}\n\n${data.messaggio}\n\n${data.nome}\n${data.email}`, 'Grazie! Il tuo messaggio è arrivato, ti rispondiamo al più presto.');
   });
 
-  /* Diventa volontario: finestra con modulo */
-  (function(){
-    const m = $('#vol-modal'), open = $('#volOpen'), vf = $('#volForm'); if (!m || !open) return;
-    const box = $('.act-modal__box', m); let last = null;
-    const show = () => { last = document.activeElement; m.hidden = false; document.body.style.overflow = 'hidden'; setTimeout(() => $('input[name=nome]', vf).focus(), 50); };
-    const hide = () => { m.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); };
-    open.addEventListener('click', show);
-    if (location.hash === '#volontario') show();
-    m.addEventListener('click', e => { if (e.target.closest('[data-close]')) hide(); });
-    document.addEventListener('keydown', e => {
-      if (m.hidden) return;
-      if (e.key === 'Escape') { hide(); return; }
-      if (e.key !== 'Tab') return;
-      const f = [...box.querySelectorAll('button,a[href],input:not([tabindex="-1"]),textarea,select')].filter(x => !x.disabled && x.offsetParent !== null);
-      const first = f[0], lastEl = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
-      else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
-    });
-    vf.addEventListener('submit', e => {
-      e.preventDefault();
-      const d = new FormData(vf);
-      const disp = d.getAll('disponibilita');
-      const data = { nome: d.get('nome'), cognome: d.get('cognome'), email: d.get('email'), telefono: d.get('telefono') || '', disponibilita: disp, messaggio: d.get('messaggio') || '', privacy: !!d.get('privacy'), sito_web: d.get('sito_web') || '' };
-      sendForm(vf, 'volontari', data, `Oggetto: Candidatura volontario - ${data.nome} ${data.cognome}\n\nNome: ${data.nome} ${data.cognome}\nEmail: ${data.email}\nTelefono: ${data.telefono}\nDisponibilità: ${disp.join(', ') || '-'}\n\n${data.messaggio}`, 'Grazie! Abbiamo ricevuto la tua candidatura: ti contattiamo presto per conoscerci.');
-    });
-  })();
+  /* Diventa volontario: il modulo è nel gestionale, come la domanda di socio (i vecchi link #volontario ci portano lì) */
+  if (location.hash === '#volontario') location.replace('https://gestione.boscovivosalzairpina.it/diventa-volontario');
 
 
   /* Stemma: scheda con la storia di Salza */
