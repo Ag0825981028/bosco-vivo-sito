@@ -56,9 +56,22 @@
     const els = [...scope.querySelectorAll(SEL)].filter(visible);
     // evita doppioni: un elemento contenuto in un altro già in lista (p dentro li, ecc.)
     return els.filter(el => !els.some(o => o !== el && o.contains(el)))
-      .map(el => { const c = el.cloneNode(true); c.querySelectorAll('br').forEach(b => b.replaceWith(' ')); c.querySelectorAll('[aria-hidden="true"],svg').forEach(x => x.remove()); return { el, text: (c.textContent || '').replace(/\s+/g, ' ').trim() }; })
+      .map(el => { const c = el.cloneNode(true); c.querySelectorAll('br').forEach(b => b.replaceWith(' ')); c.querySelectorAll('[aria-hidden="true"],svg').forEach(x => x.remove()); return { el, text: perVoce((c.textContent || '').replace(/\s+/g, ' ').trim()) }; })
       .filter(x => x.text.length > 1);
   };
+  // Numeri di telefono, partite IVA e codici si leggono cifra per cifra, a gruppi
+  // («3 3 3, 1 2 3, 4 5 6 7»), non come cifre intere («tre miliardi…»). Importi, date e orari restano come sono.
+  const cifre = s => s.split('').join(' ');
+  const aGruppi = d => d.length <= 4 ? [d] : [d.slice(0, 3), ...aGruppi(d.slice(3))]; // 1234567 → 123 4567
+  const perVoce = t => t.replace(/(?<![\w.,\/+-])(\+\s?\d{1,3}\s?|00\d{2}\s)?(\(?\d+\)?(?:[ .\/-]\d+)*)(?![\w]|[.,]\d)/g, (tutto, pre, num) => {
+    const d = num.replace(/\D/g, '');
+    const telefono = (pre && d.length >= 6 && d.length <= 13)
+      || (/^[03]/.test(d) && d.length >= 8 && d.length <= 11
+        && !/^\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4}$/.test(num) && !/^\d{1,3}(\.\d{3})+$/.test(num) && !/^\d{1,2}\.\d{2}-\d{1,2}\.\d{2}$/.test(num));
+    if (!telefono && !/^\d{9,}$/.test(num)) return tutto;
+    const parti = /[ .\/-]/.test(num) ? num.split(/[^\d]+/).filter(Boolean).flatMap(aGruppi) : aGruppi(d);
+    return (pre ? 'più ' + cifre(pre.replace(/\D/g, '').replace(/^00/, '')) + ', ' : '') + parti.map(cifre).join(', ');
+  });
   // Chrome interrompe le frasi molto lunghe: le dividiamo
   const chunks = t => {
     const out = [];
