@@ -42,10 +42,11 @@
   const griglia = document.getElementById('griglia');
   griglia.innerHTML = P.map(p => `
     <article class="ng-card" data-cat="${p.cat}">
-      <div class="ng-etichetta" style="--fondo:${p.fondo}">${D[p.d]}<span class="ng-bollino">${p.bollino}</span><span class="ng-pezzi">${p.pezzi} disponibili</span></div>
+      <div class="ng-etichetta" style="--fondo:${p.fondo}">${D[p.d]}<span class="ng-bollino">${p.bollino}</span><span class="ng-marchio"><img src="assets/img/logo-96.webp" alt="">Bosco Vivo</span><span class="ng-pezzi">${p.pezzi} disponibili</span></div>
       <div class="ng-card__corpo">
         <p class="ng-origine">${p.origine}</p>
         <h3>${p.nome}</h3>
+        <p class="ng-firma">Selezione Bosco Vivo</p>
         <p>${p.testo}</p>
         <div class="ng-card__piede">
           <span class="ng-prezzo">${euro(p.prezzo)}<small>${p.unita}</small></span>
@@ -82,7 +83,7 @@
       n += q; t += q * p.prezzo;
       return `<li><span><span class="nome">${p.nome}</span><br><span class="sub">${p.unita} · ${euro(p.prezzo)}</span></span>
         <span class="ng-qta"><button type="button" data-meno="${id}" aria-label="Uno in meno: ${p.nome}">−</button><span aria-live="polite">${q}</span><button type="button" data-piu="${id}" aria-label="Uno in più: ${p.nome}">+</button></span></li>`;
-    }).join('') : '<li class="ng-vuoto">Il cesto è vuoto. Scegli qualcosa dalla bottega.</li>';
+    }).join('') : '<li class="ng-vuoto">Il cesto è vuoto. Scegli un gioiello dalla bottega.</li>';
     tot.textContent = euro(t);
     conta.textContent = n;
     btn.setAttribute('aria-label', `Apri il cesto, ${n} prodotti`);
