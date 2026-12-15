@@ -212,38 +212,6 @@
   </div>
 </div>
 
-<div class="act-modal" id="vol-modal" hidden>
-  <div class="act-modal__backdrop" data-close></div>
-  <div class="act-modal__box" role="dialog" aria-modal="true" aria-labelledby="vol-title" tabindex="-1">
-    <button type="button" class="act-modal__x" data-close aria-label="Chiudi">×</button>
-    <div class="act-modal__head"><div class="card__icon"><svg viewBox="0 0 48 48"><path d="M24 40S6 29 6 17a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 12-18 23-18 23z"/></svg></div><div><p class="eyebrow">Partecipa</p><h3 id="vol-title">Diventa volontario</h3></div></div>
-    <form class="form form--plain" id="volForm" novalidate>
-      <p class="form__intro">Lasciaci i tuoi contatti e dicci dove ti piacerebbe dare una mano: ti richiamiamo noi.</p>
-      <div class="form__row">
-        <label>Nome<input name="nome" required autocomplete="given-name"></label>
-        <label>Cognome<input name="cognome" required autocomplete="family-name"></label>
-      </div>
-      <div class="form__row">
-        <label>Email<input name="email" type="email" required autocomplete="email"></label>
-        <label>Telefono<input name="telefono" type="tel" autocomplete="tel" inputmode="tel"></label>
-      </div>
-      <fieldset class="chips">
-        <legend>Dove vorresti aiutare?</legend>
-        <label><input type="checkbox" name="disponibilita" value="eventi"><span>Eventi e feste</span></label>
-        <label><input type="checkbox" name="disponibilita" value="laboratori"><span>Laboratori e scuole</span></label>
-        <label><input type="checkbox" name="disponibilita" value="sentieri_ambiente"><span>Sentieri e ambiente</span></label>
-        <label><input type="checkbox" name="disponibilita" value="comunicazione"><span>Comunicazione e foto</span></label>
-        <label><input type="checkbox" name="disponibilita" value="altro"><span>Altro</span></label>
-      </fieldset>
-      <label>Messaggio (facoltativo)<textarea name="messaggio" rows="3" placeholder="Giorni in cui sei libero, competenze, idee…"></textarea></label>
-      <label class="hp" aria-hidden="true">Sito web<input name="sito_web" tabindex="-1" autocomplete="off"></label>
-      <label class="check"><input type="checkbox" name="privacy" required> <span>Ho letto l'<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</span></label>
-      <button class="btn btn--primary" type="submit">Invia la candidatura</button>
-      <div class="form__msg" role="status"></div>
-    </form>
-  </div>
-</div>
-
 <!-- ============ NUMERI ============ -->
 <section class="numbers" aria-labelledby="salza-num-title">
   <h2 class="sr-only" id="salza-num-title">Salza Irpina in numeri</h2>
@@ -452,7 +420,7 @@
         <div class="card__icon"><svg viewBox="0 0 48 48"><path d="M24 40S6 29 6 17a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 12-18 23-18 23z"/></svg></div>
         <h3>Diventa volontario</h3>
         <p>Dai una mano agli eventi, ai laboratori e ai progetti. Teniamo il registro dei volontari e rimborsiamo le spese documentate.</p>
-        <button type="button" class="link-arrow link-btn" id="volOpen" aria-haspopup="dialog">Mi propongo</button>
+        <a href="https://gestione.boscovivosalzairpina.it/diventa-volontario" class="link-arrow">Mi propongo</a>
       </article>
 
       <article class="join__card join__card--5x1000 reveal">
