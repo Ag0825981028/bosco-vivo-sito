@@ -490,3 +490,10 @@ h1,h2,h3{hyphens:auto;-webkit-hyphens:auto}
 .numbers__cm-title{margin:0 0 .9rem;font-weight:600;font-size:1rem;letter-spacing:.02em}
 .numbers__cm-title a{color:#fff;opacity:.8;font-weight:400;font-size:.85em;text-decoration:underline;margin-left:.3rem}
 .num--sm strong{font-size:clamp(1.5rem,2.8vw,2.1rem)}
+.pill--link{text-decoration:none;font-weight:600}
+.pill--link:hover,.pill--link:focus-visible{background:var(--forest);color:#fff}
+.page--5x1000 .lead{font-size:1.2rem;line-height:1.6}
+.x5-cf{margin:1.5rem 0 2rem}.x5-cf p{margin:0 0 .4rem;font-weight:600}
+.x5-steps{padding-left:1.4rem}.x5-steps li{margin:.6rem 0;line-height:1.6}
+.x5-cta{margin:2rem 0 1rem}.x5-src{font-size:.9rem;opacity:.85}
+.page--5x1000 h1{hyphens:manual;-webkit-hyphens:manual}
