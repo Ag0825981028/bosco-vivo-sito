@@ -15,13 +15,15 @@
 .st-toc__in{display:flex;gap:.4rem;overflow-x:auto;padding:.7rem 3vw;scrollbar-width:none;width:min(1280px,100%);margin:auto}
 .st-toc__in::-webkit-scrollbar{display:none}
 .st-toc a{flex:0 0 auto;text-decoration:none;font-size:.85rem;font-weight:600;color:var(--forest);padding:.4rem .85rem;border-radius:999px;border:1px solid #e2d8bf;background:#fff;transition:background .2s,color .2s}
-.st-toc a:hover,.st-toc a.is-on{background:var(--forest);border-color:var(--forest);color:#fff}
+.st-toc a:hover{background:#eef3e8;border-color:var(--forest)}
+.st-toc a.is-on{background:var(--forest);border-color:var(--forest);color:#fff}
+.st-toc a:focus-visible{outline:3px solid var(--forest);outline-offset:2px}
 
 .st-intro{padding:4rem 0 1rem}
 .st-drop{font-family:var(--serif);font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.6;max-width:62ch;margin:0 auto;color:var(--ink)}
 .st-drop::first-letter{float:left;font-size:3.6em;line-height:.85;padding:.08em .12em 0 0;color:var(--terra);font-weight:700}
 
-.st-ch{padding:clamp(3.5rem,8vw,6.5rem) 0;scroll-margin-top:120px}
+.st-ch{padding:clamp(3.5rem,8vw,6.5rem) 0;scroll-margin-top:60px}
 .st-ch--alt{background:var(--cream)}
 .st-ch--dark{background:#173a26;color:#dfe9e1}
 .st-ch--dark h2,.st-ch--dark h3{color:#fff}
@@ -120,3 +122,4 @@
 .st-fig--portrait a{aspect-ratio:4/5}
 .st-fig--stemma img{background:#fff;object-fit:contain;padding:.75rem}
 .st-fig figcaption a{color:inherit;text-decoration:underline}
+.st-fonti{scroll-margin-top:60px}

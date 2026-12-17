@@ -39,16 +39,32 @@
   }
 
   const toc = [...document.querySelectorAll('.st-toc a')];
-  if ('IntersectionObserver' in window && toc.length) {
-    const byId = Object.fromEntries(toc.map(a => [a.hash.slice(1), a]));
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        toc.forEach(a => a.classList.remove('is-on'));
-        const a = byId[en.target.id];
-        if (a) { a.classList.add('is-on'); a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(byId).forEach(id => { const s = document.getElementById(id); if (s) io.observe(s); });
+  const bar = document.querySelector('.st-toc__in');
+  if (toc.length && bar) {
+    const secs = toc.map(a => document.getElementById(a.hash.slice(1))).filter(Boolean);
+    let cur = null, lockUntil = 0;
+    const setOn = a => {
+      if (a === cur) return;
+      toc.forEach(x => { x.classList.remove('is-on'); x.removeAttribute('aria-current'); });
+      cur = a;
+      if (!a) return;
+      a.classList.add('is-on'); a.setAttribute('aria-current', 'true');
+      // scorre solo il menu, in orizzontale, senza muovere la pagina
+      const left = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2;
+      bar.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+    };
+    const update = () => {
+      if (Date.now() < lockUntil) return;
+      const line = document.querySelector('.st-toc').getBoundingClientRect().bottom + window.innerHeight * 0.25;
+      let found = null;
+      secs.forEach(sec => { if (sec.getBoundingClientRect().top <= line) found = sec; });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) found = secs[secs.length - 1];
+      setOn(found ? toc[secs.indexOf(found)] : null);
+    };
+    toc.forEach(a => a.addEventListener('click', () => { lockUntil = 0; setOn(a); lockUntil = Date.now() + 900; setTimeout(update, 950); }));
+    let tick = false;
+    window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; update(); }); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
   }
 })();
