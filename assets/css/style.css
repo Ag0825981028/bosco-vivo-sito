@@ -497,3 +497,9 @@ h1,h2,h3{hyphens:auto;-webkit-hyphens:auto}
 .x5-steps{padding-left:1.4rem}.x5-steps li{margin:.6rem 0;line-height:1.6}
 .x5-cta{margin:2rem 0 1rem}.x5-src{font-size:.9rem;opacity:.85}
 .page--5x1000 h1{hyphens:manual;-webkit-hyphens:manual}
+.x5-dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:1rem 0}
+.x5-dates>div{background:#fff;border:1px solid #e2d8bf;border-left:5px solid var(--forest);border-radius:12px;padding:1rem 1.1rem}
+.x5-dates strong{display:block;font-family:var(--serif);font-size:1.35rem;color:var(--forest)}
+.x5-dates span{font-size:.95rem}
+.x5-note{font-size:.95rem;opacity:.9}
+.x5-docs li{margin:.5rem 0;line-height:1.55}
