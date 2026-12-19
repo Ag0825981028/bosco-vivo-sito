@@ -526,3 +526,7 @@ html,body{max-width:100%;overflow-x:clip}
 /* Un solo comando di accessibilità: la barra in basso, sempre visibile */
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .footer{margin-bottom:calc(-76px - env(safe-area-inset-bottom));padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
+/* Schede attività: l'icona resta al suo posto (niente effetto 3D sui telefoni) */
+.card__icon{transform:none}
+@media (hover:hover) and (pointer:fine){.cards .card.tilt:hover .card__icon{transform:translateZ(30px)}}
+@media (hover:none),(pointer:coarse){.cards{perspective:none}.card{transform-style:flat;transform:none!important}}

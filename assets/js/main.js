@@ -61,7 +61,7 @@
   });
 
   /* Contatori */
-  const fmt = (v, dec) => v.toLocaleString('it-IT', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  const fmt = (v, dec) => { const [i, d] = v.toFixed(dec).split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (d ? ',' + d : ''); };
   const cio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     const el = e.target, end = +el.dataset.count, dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || '';
@@ -78,7 +78,7 @@
   $$('[data-count]').forEach(el => cio.observe(el));
 
   /* Card con inclinazione 3D */
-  if (!reduce && matchMedia('(hover:hover)').matches) {
+  if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
     $$('.tilt').forEach(c => {
       c.addEventListener('mousemove', e => {
         const r = c.getBoundingClientRect();
