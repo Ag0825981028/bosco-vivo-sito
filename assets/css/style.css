@@ -530,3 +530,17 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .card__icon{transform:none}
 @media (hover:hover) and (pointer:fine){.cards .card.tilt:hover .card__icon{transform:translateZ(30px)}}
 @media (hover:none),(pointer:coarse){.cards{perspective:none}.card{transform-style:flat;transform:none!important}}
+/* Eventi su telefono */
+@media (max-width:640px){
+  .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;border-radius:999px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 auto;white-space:nowrap;padding:.55rem 1rem}
+  .event{grid-template-columns:1fr;gap:.9rem;padding:1.3rem 1.2rem}
+  .event__date{display:inline-flex;align-items:baseline;gap:.5rem;justify-self:start;padding:.45rem .9rem;border-radius:12px}
+  .event__date span{display:inline}
+  .event__date strong{font-size:1.2rem}
+  .event__cta{grid-column:1;justify-self:stretch;text-align:center;white-space:normal}
+  .event__date span{font-size:.72rem;letter-spacing:.1em}
+}
+h1,h2,h3{hyphens:manual;-webkit-hyphens:manual}
+.idcard dd a[href^="mailto"]{overflow-wrap:anywhere;word-break:normal}
