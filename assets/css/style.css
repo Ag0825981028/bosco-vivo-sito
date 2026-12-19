@@ -503,3 +503,23 @@ h1,h2,h3{hyphens:auto;-webkit-hyphens:auto}
 .x5-dates span{font-size:.95rem}
 .x5-note{font-size:.95rem;opacity:.9}
 .x5-docs li{margin:.5rem 0;line-height:1.55}
+
+/* Telefono con testo di sistema ingrandito: niente deve allargare la pagina */
+html,body{max-width:100%;overflow-x:clip}
+.hero{grid-template-columns:minmax(0,1fr)}
+.hero__content{width:100%;min-width:0;box-sizing:border-box}
+.hero__content .eyebrow,.hero__title,.hero__lead{overflow-wrap:break-word;max-width:100%}
+.hero .a11y-hero .a11y-btn{white-space:normal;text-align:center;line-height:1.2;max-width:100%}
+.hero__cta{flex-wrap:wrap}
+.nav__inner{gap:.6rem}
+.brand{min-width:0;flex:1 1 auto}
+.brand img{flex:0 0 auto}
+.brand__txt{min-width:0}
+.brand__txt strong,.brand__txt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav__burger{flex:0 0 auto}
+@media (max-width:480px){
+  .eyebrow{letter-spacing:.1em}
+  .hero__title{font-size:clamp(2.1rem,10.5vw,3rem)}
+  .hero__content{padding-left:1.1rem;padding-right:1.1rem}
+}
+.a11y-size{white-space:nowrap}
