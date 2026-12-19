@@ -20,7 +20,7 @@
     { k: /presidente|direttivo|chi guida/, a: `Il presidente è Alfonso Gerardo Galasso.` },
     { k: /leggi|voce|ingrand|caratter|accessib|non vedo|vista/, a: `Nella barra verde in basso trovi «Leggi la pagina», che legge il testo ad alta voce, e i pulsanti A+ e A− per ingrandire o ridurre il testo. <a href="accessibilita.html">Dichiarazione di accessibilità</a>` },
     { k: /privacy|dati personali|cookie/, a: `Il sito non usa cookie di profilazione. Tutti i dettagli sono nell'<a href="privacy.html">informativa privacy</a>.` },
-    { k: /area soci|login|accedere|password|accesso/, a: `I soci entrano dall'<a href="https://gestione.boscovivosalzairpina.it">Area soci</a>. Se hai problemi di accesso scrivi a <a href="mailto:${MAIL}">${MAIL}</a>: per sicurezza qui non posso vedere né cambiare dati personali.` },
+    { k: /area soci|login|accedere|password|accesso/, a: `I soci entrano dall'<a href="https://gestione.boscovivosalzairpina.it/area-socio">Area soci</a>. Se hai problemi di accesso scrivi a <a href="mailto:${MAIL}">${MAIL}</a>: per sicurezza qui non posso vedere né cambiare dati personali.` },
     { k: /^(ciao|salve|buongiorno|buonasera|grazie)/, a: `Ciao! Sono l'assistente di Bosco Vivo. Posso aiutarti a capire chi siamo, come diventare socio o volontario, gli eventi, il 5×1000 e la storia di Salza.` }
   ];
   const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
