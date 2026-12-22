@@ -367,3 +367,28 @@
   }
   requestAnimationFrame(tick);
 })();
+
+/* Modulo contatti: scelta «Calendario 2027» con traccia per l'indirizzo di spedizione */
+(function () {
+  const form = document.getElementById('contactForm');
+  if (!form) return;
+  const sel = form.querySelector('select[name="motivo"]');
+  const txt = form.querySelector('textarea[name="messaggio"]');
+  const CAL = 'Calendario 2027 (anche spedito a casa)';
+  const TPL = 'Vorrei il Calendario 2027 spedito a casa.\n\nNome e cognome:\nVia e numero civico:\nCAP e città:\nProvincia:\nNazione:\nNumero di copie: 1\n';
+  let auto = false;
+  function apply() {
+    if (sel.value === CAL) {
+      if (!txt.value.trim()) { txt.value = TPL; auto = true; }
+      txt.rows = 9;
+    } else if (auto && txt.value === TPL) { txt.value = ''; auto = false; txt.rows = 5; }
+  }
+  sel.addEventListener('change', apply);
+  document.querySelectorAll('a[data-motivo]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      sel.value = a.getAttribute('data-motivo'); apply();
+      setTimeout(function () { txt.focus({ preventScroll: true }); var i = txt.value.indexOf('Nome e cognome:'); if (i > -1) txt.setSelectionRange(i + 16, i + 16); }, 700);
+    });
+  });
+  if (location.hash === '#contatti-calendario') { sel.value = CAL; apply(); }
+})();
