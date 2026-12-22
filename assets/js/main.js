@@ -415,7 +415,7 @@
       t: 'Per fare il volontario non paghi nessuna quota.',
       s: ['Compila il modulo online: scrivi nome, cognome e codice fiscale e molti campi si riempiono da soli.',
           'Indica in cosa vuoi dare una mano: eventi e sagre, laboratori, sentieri e ambiente, comunicazione.',
-          'Ti iscriviamo nel registro dei volontari: inizi le attività dopo l\'iscrizione e l\'attivazione dell\'assicurazione. Puoi anche diventare socio con lo stesso modulo.'],
+          'Ti iscriviamo nel registro dei volontari e ti contattiamo per le prime attività. Puoi anche diventare socio con lo stesso modulo.'],
       b: 'Compila il modulo da volontario', u: 'diventa-socio/?tipo=volontario'
     }
   };
