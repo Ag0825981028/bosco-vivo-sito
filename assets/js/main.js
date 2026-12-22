@@ -199,7 +199,11 @@
 
     const list = $('#eventsList');
     if (list && Array.isArray(d.eventi)) {
-      list.innerHTML = d.eventi.length ? d.eventi.map(e => `
+      // La voce del Calendario 2027 è scritta nella pagina (cambia da sola con le date): la teniamo in cima
+      // e saltiamo l'eventuale vecchia voce «calendario» che arriva dal gestionale.
+      const cal = $('#evCal27');
+      const ev = d.eventi.filter(e => !(cal && /calendario/i.test(e.titolo || '')));
+      list.innerHTML = ev.length ? ev.map(e => `
       <article class="event is-in${e.in_preparazione ? ' event--todo' : ''}" data-cat="${e.categoria === 'tradizione' ? 'tradizione' : 'nostri'}">
         <div class="event__date"><span>${esc(e.quando && e.quando[0])}</span><strong>${esc(e.quando && e.quando[1])}</strong></div>
         <div class="event__body">
@@ -209,6 +213,7 @@
         </div>
         ${linkHtml(e.link, 'event__cta')}
       </article>`).join('') : '<p class="events__vuoto">Nessun appuntamento in programma in questo momento: torna a trovarci presto.</p>';
+      if (cal) { cal.classList.add('is-in'); list.prepend(cal); }
       const sel = $('.tabs [role=tab][aria-selected=true]');
       if (sel && sel.dataset.f !== 'tutti') sel.click();
     }
