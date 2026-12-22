@@ -275,6 +275,8 @@
     e.preventDefault();
     const d = new FormData(form);
     const data = { nome: d.get('nome'), email: d.get('email'), motivo: d.get('motivo'), messaggio: d.get('messaggio'), privacy: !!d.get('privacy'), sito_web: d.get('sito_web') || '' };
+    // Finché il gestionale non conosce la scelta «Calendario 2027», arriva come «Informazioni» con l'argomento in testa al messaggio
+    if (/^Calendario 2027/.test(data.motivo) && !window.BV_MOTIVO_CAL_OK) { data.messaggio = '[' + data.motivo + ']\n\n' + data.messaggio; data.motivo = 'Informazioni'; }
     sendForm(form, 'contatti', data, `Oggetto: [Sito] ${data.motivo} - ${data.nome}\n\n${data.messaggio}\n\n${data.nome}\n${data.email}`, 'Grazie! Il tuo messaggio è arrivato, ti rispondiamo al più presto.');
   });
 
