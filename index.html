@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon-180.png">
 <link rel="manifest" href="site.webmanifest">
 <script>try{var f=localStorage.getItem("bv-fs");if(f)document.documentElement.style.fontSize=f+"%"}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css?v=20261222b">
+<link rel="stylesheet" href="assets/css/style.css?v=20261222c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -90,6 +90,8 @@
   <canvas class="hero__leaves" id="leaves" aria-hidden="true"></canvas>
 
   <div class="hero__content">
+    <a class="hero__news reveal" href="#calendario"><span class="hero__news-dot" aria-hidden="true">📅</span> <span id="heroNewsTxt">È uscito il Calendario 2027: gratis nel borgo</span> <span aria-hidden="true">→</span></a>
+    <script>if(new Date()>=new Date("2027-02-01T00:00:00"))document.getElementById("heroNewsTxt").textContent="Calendario 2027: scaricalo gratis";</script>
     <p class="eyebrow reveal">Associazione di Promozione Sociale · Salza Irpina (AV)</p>
     <h1 class="hero__title reveal">
       <span>Le radici</span>
@@ -371,14 +373,15 @@
     </div>
 
     <div class="events__list" id="eventsList">
-      <article class="event event--todo reveal" data-cat="nostri">
-        <div class="event__date"><span>Presto</span><strong>2027</strong></div>
+      <article class="event event--cal reveal" data-cat="nostri" id="evCal27">
+        <div class="event__date"><span>Dal 24</span><strong>dic</strong></div>
         <div class="event__body">
           <span class="tag tag--us">Bosco Vivo</span>
-          <h3>Il primo calendario di Bosco Vivo</h3>
-          <p>Stiamo preparando il programma delle prime iniziative. Lo pubblicheremo qui: iscriviti agli aggiornamenti scrivendoci.</p>
+          <h3>È uscito il Calendario 2027 di Bosco Vivo</h3>
+          <p>La nostra storia in dodici mesi. In distribuzione nel borgo, in piazza Michele Capozzi, fino a fine gennaio: basta chiederlo. È gratuito.</p>
         </div>
-        <a class="event__cta" href="#contatti">Avvisami</a>
+        <a class="event__cta" href="#calendario">Scopri</a>
+        <script>(function(){if(new Date()<new Date("2027-02-01T00:00:00"))return;var e=document.getElementById("evCal27");e.querySelector(".event__date").innerHTML="<span>Ora</span><strong>gratis</strong>";e.querySelector("p").textContent="La nostra storia in dodici mesi: scaricalo gratis dal sito, oppure chiedi la copia stampata spedita a casa.";e.querySelector(".event__cta").textContent="Scarica";})();</script>
       </article>
       <article class="event event--todo reveal" data-cat="nostri">
         <div class="event__date"><span>Entro</span><strong>30 giu</strong></div>
