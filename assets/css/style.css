@@ -609,3 +609,9 @@ h1,h2,h3{hyphens:manual;-webkit-hyphens:manual}
 .docv__frame[hidden]{display:none}
 .docv__frame iframe{display:block;width:100%;height:80vh;border:0}
 .docv__note{font-size:.9rem;color:var(--muted);margin-top:.8rem}
+.rn{margin:0}
+.rn div{display:grid;grid-template-columns:minmax(120px,40%) 1fr;gap:.6rem;padding:.45rem 0;border-bottom:1px dashed #e4dcc6}
+.rn dt{color:var(--muted);font-size:.92rem}
+.rn dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.rn-list{padding-left:1.1rem;margin:.4rem 0;line-height:1.5}
+.rn-list li{margin:.3rem 0}
