@@ -589,3 +589,13 @@ h1,h2,h3{hyphens:manual;-webkit-hyphens:manual}
 .form__how li{margin:.25rem 0}
 .form__how .btn{width:100%;text-align:center;justify-content:center}
 .form__how-note{font-size:.92rem;color:var(--muted);margin:.7rem 0 0}
+/* Trasparenza: dettagli */
+.tr-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1.5rem}
+.tr-box{background:var(--paper);border:1px solid #ece5d2;border-radius:18px;padding:1.2rem 1.3rem;scroll-margin-top:90px}
+.tr-box h3{font-family:var(--serif);color:var(--forest);font-size:1.25rem;margin:0 0 .6rem}
+.tr-box p{margin:.5rem 0;line-height:1.55}
+.tr-list{list-style:none;padding:0;margin:.4rem 0 .8rem}
+.tr-list li{display:flex;justify-content:space-between;gap:.8rem;padding:.45rem 0;border-bottom:1px dashed #e4dcc6}
+.tr-list li span{color:var(--muted);text-align:right}
+.tr-law{font-size:.9rem;color:var(--muted)}
+.tr-box:target{box-shadow:0 0 0 3px var(--gold)}
