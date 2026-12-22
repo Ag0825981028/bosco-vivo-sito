@@ -570,3 +570,13 @@ h1,h2,h3{hyphens:manual;-webkit-hyphens:manual}
   .cal27__pics{height:auto;aspect-ratio:1/1.05;max-width:440px;width:100%;margin:0 auto;order:-1}
 }
 @media (prefers-reduced-motion:reduce){.cal27__pic{transition:none}}
+.cal27__far{margin-top:1.6rem;background:#fff;color:var(--ink);border-radius:18px;padding:1.3rem 1.4rem;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)}
+.cal27__far h3{font-family:var(--serif);color:var(--forest);font-size:1.3rem;margin:0 0 .5rem}
+.cal27__far p{margin:.5rem 0;line-height:1.55}
+.cal27__far .btn{margin-top:.3rem}
+.cal27__ship{border:2px solid var(--forest);color:var(--forest)}
+.cal27__or{font-size:.92rem;color:var(--muted);display:inline-block;margin-top:.5rem}
+.cal27__dlbtn{background:var(--gold);color:var(--forest);font-weight:800}
+.cal27 .cal27__dl-now{display:none}
+.cal27.is-download .cal27__dl-now{display:revert}
+.cal27.is-download .cal27__dl-soon{display:none}

@@ -2,5 +2,5 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteCond %{TIME} <20270201000000
-RewriteRule ^download/(calendario-bosco-vivo-2027\.pdf|prova-blocco\.txt)$ - [R=404,L]
+RewriteRule ^download/calendario-bosco-vivo-2027\.pdf$ - [R=404,L]
 </IfModule>

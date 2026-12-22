@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon-180.png">
 <link rel="manifest" href="site.webmanifest">
 <script>try{var f=localStorage.getItem("bv-fs");if(f)document.documentElement.style.fontSize=f+"%"}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css?v=20261222a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261222b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -106,19 +106,26 @@
 </section>
 
 <!-- ============ CALENDARIO 2027 ============ -->
-<section class="cal27" id="calendario" aria-labelledby="cal27-title" data-until="2027-02-01">
-  <script>(function(){var s=document.currentScript.parentNode;if(new Date()>=new Date(s.dataset.until+"T00:00:00"))s.remove();})();</script>
+<section class="cal27" id="calendario" aria-labelledby="cal27-title" data-from="2027-02-01">
+  <script>(function(){var s=document.currentScript.parentNode;if(new Date()>=new Date(s.dataset.from+"T00:00:00"))s.classList.add("is-download");})();</script>
   <div class="wrap cal27__in">
     <div class="cal27__txt reveal">
-      <p class="cal27__kick">Dal 24 dicembre a fine gennaio</p>
+      <p class="cal27__kick"><span class="cal27__dl-soon">Dal 24 dicembre a fine gennaio</span><span class="cal27__dl-now">Ora si scarica gratis</span></p>
       <h2 id="cal27-title">La <em>nostra storia</em>, appesa al muro di casa</h2>
       <p class="cal27__lead">È arrivato il <b>Calendario 2027 di Bosco Vivo</b>. Dentro ci siamo noi: le feste che aspettiamo tutto l'anno, le foto dei nostri nonni, la ferrovia, il sale, la Banda, le storie che si raccontano in piazza. Dodici mesi per ricordarci da dove veniamo, e che questa storia riguarda tutti noi.</p>
       <ul class="cal27__info">
-        <li><span aria-hidden="true">📅</span><div><b>Dal 24 dicembre 2026 a fine gennaio 2027</b>è in distribuzione nel borgo: basta chiederlo.</div></li>
-        <li><span aria-hidden="true">📍</span><div><b>In piazza Michele Capozzi</b>e chiedendolo in ogni momento ai componenti del Consiglio Direttivo.</div></li>
+        <li class="cal27__dl-soon"><span aria-hidden="true">📅</span><div><b>Dal 24 dicembre 2026 a fine gennaio 2027</b>è in distribuzione nel borgo: basta chiederlo.</div></li>
+        <li class="cal27__dl-soon"><span aria-hidden="true">📍</span><div><b>In piazza Michele Capozzi</b>e chiedendolo in ogni momento ai componenti del Consiglio Direttivo.</div></li>
         <li><span aria-hidden="true">🎁</span><div><b>È gratuito</b>ma se vuoi lasciarci un piccolo pensiero, non ci dispiace: ci aiuta a fare ancora di più per Salza.</div></li>
       </ul>
       <p class="cal27__bye">Prendine uno per casa tua, e uno per chi è lontano e porta Salza nel cuore. 🌳</p>
+      <div class="cal27__far">
+        <h3>Sei lontano da Salza?</h3>
+        <p class="cal27__dl-soon">Dal <b>1° febbraio 2027</b> potrai scaricarlo gratis da questa pagina.</p>
+        <p class="cal27__dl-now"><a class="btn cal27__dlbtn" href="download/calendario-bosco-vivo-2027.pdf" download>⬇ Scarica gratis il Calendario 2027 (PDF)</a></p>
+        <p>Se vuoi la copia stampata, te la spediamo a casa: paghi solo la spedizione, <b>10 € in Italia ed Europa</b> e <b>25 € nel resto del mondo</b>, con bonifico. Ti mandiamo noi i dati e la causale.</p>
+        <p><a class="btn btn--light cal27__ship" href="mailto:info@boscovivosalzairpina.it?subject=Calendario%202027%20-%20richiesta%20copia%20spedita&body=Ciao%20Bosco%20Vivo%2C%20vorrei%20ricevere%20il%20Calendario%202027.%0A%0ANome%20e%20cognome%3A%0AIndirizzo%20completo%3A%0APaese%3A%0ANumero%20di%20copie%3A%0A">✉ Chiedi la copia spedita</a> <span class="cal27__or">oppure scrivici dal <a href="#contatti">modulo contatti</a></span></p>
+      </div>
     </div>
     <div class="cal27__pics reveal" aria-label="Anteprima del calendario">
       <a class="cal27__pic cal27__pic--cover" href="assets/img/calendario/copertina.jpg" target="_blank" rel="noopener"><img src="assets/img/calendario/copertina.jpg" alt="Copertina del Calendario 2027 di Bosco Vivo: feste, tradizioni e storie di Salza Irpina" width="700" height="990" loading="lazy"></a>
