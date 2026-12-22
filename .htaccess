@@ -1,0 +1,6 @@
+# Calendario 2027: il PDF si può scaricare solo dal 1° febbraio 2027
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{TIME} <20270201000000
+RewriteRule ^download/(calendario-bosco-vivo-2027\.pdf|prova-blocco\.txt)$ - [R=404,L]
+</IfModule>
