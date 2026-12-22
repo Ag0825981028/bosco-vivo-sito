@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon-180.png">
 <link rel="manifest" href="site.webmanifest">
 <script>try{var f=localStorage.getItem("bv-fs");if(f)document.documentElement.style.fontSize=f+"%"}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css?v=20261222c">
+<link rel="stylesheet" href="assets/css/style.css?v=20261222d">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -501,7 +501,7 @@
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:info@boscovivosalzairpina.it">info@boscovivosalzairpina.it</a></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>PEC: <a href="mailto:boscovivosalzairpinaaps@pec.it">boscovivosalzairpinaaps@pec.it</a></span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Via Banda di Luccaro 16, 83050 Salza Irpina (AV)</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg><a href="https://www.facebook.com/boscovivosalzairpina" target="_blank" rel="noopener">Seguici su Facebook</a></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg><span>Seguici su <a href="https://www.facebook.com/boscovivosalzairpina" target="_blank" rel="noopener">Facebook</a> e <a href="https://www.instagram.com/boscovivo.salzairpina/" target="_blank" rel="noopener">Instagram</a></span></li>
       </ul>
       <a class="btn btn--light reveal" href="https://www.openstreetmap.org/search?query=Salza%20Irpina%20AV" target="_blank" rel="noopener">Apri la mappa</a>
     </div>
@@ -513,7 +513,13 @@
           <option>Informazioni</option><option>Calendario 2027 (anche spedito a casa)</option><option>Diventare socio</option><option>Fare volontariato</option><option>Proporre una collaborazione</option><option>Altro</option>
         </select>
       </label>
-      <label>Messaggio<textarea name="messaggio" rows="5" required></textarea></label>
+      <div class="form__how" id="formHow" hidden aria-live="polite">
+        <p class="form__how-t" id="formHowT"></p>
+        <ol id="formHowSteps"></ol>
+        <a class="btn btn--primary" id="formHowBtn" href="#">Compila la domanda</a>
+        <p class="form__how-note">Hai una domanda prima di iscriverti? Scrivila qui sotto e ti rispondiamo.</p>
+      </div>
+      <label><span id="msgLbl">Messaggio</span><textarea name="messaggio" rows="5" required></textarea></label>
       <label class="hp" aria-hidden="true">Sito web<input name="sito_web" tabindex="-1" autocomplete="off"></label>
       <label class="check"><input type="checkbox" name="privacy" required> <span>Ho letto l'<a href="privacy.html">informativa privacy</a>.</span></label>
       <button class="btn btn--primary" type="submit">Invia il messaggio</button>
@@ -538,14 +544,14 @@
     </div>
     <div>
       <h4>Link</h4>
-      <p><a href="https://gestione.boscovivosalzairpina.it/area-socio">Area soci</a><br><a href="#trasparenza">Trasparenza</a><br><a href="privacy.html">Privacy e cookie</a><br><a href="https://www.facebook.com/boscovivosalzairpina" rel="noopener">Facebook</a></p>
+      <p><a href="https://gestione.boscovivosalzairpina.it/area-socio">Area soci</a><br><a href="#trasparenza">Trasparenza</a><br><a href="privacy.html">Privacy e cookie</a><br><a href="https://www.facebook.com/boscovivosalzairpina" rel="noopener">Facebook</a><br><a href="https://www.instagram.com/boscovivo.salzairpina/" rel="noopener">Instagram</a></p>
     </div>
   </div>
   <p class="footer__legal">© <span id="year">2026</span> Bosco Vivo Salza Irpina APS · Questo sito non usa cookie di profilazione. · <a href="accessibilita.html">Accessibilità</a> · <a href="privacy.html">Privacy</a></p>
 </footer>
 
 <button class="totop" id="totop" aria-label="Torna su">↑</button>
-<script src="assets/js/main.js?v=20261222b" defer></script>
+<script src="assets/js/main.js?v=20261222c" defer></script>
 <script src="assets/js/assistente.js?v=20261219c" defer></script>
 <script src="assets/js/a11y.js?v=20261215a" defer></script>
 </body>

@@ -394,3 +394,36 @@
   });
   if (location.hash === '#contatti-calendario') { sel.value = CAL; apply(); }
 })();
+
+/* Modulo contatti: per socio e volontario mostriamo subito la procedura e il modulo giusto */
+(function () {
+  const form = document.getElementById('contactForm'); if (!form) return;
+  const sel = form.querySelector('select[name="motivo"]'), box = document.getElementById('formHow');
+  const lbl = document.getElementById('msgLbl');
+  const P = {
+    'Diventare socio': {
+      t: 'Diventare socio è semplice: fai tutto online, in pochi minuti.',
+      s: ['Compila la domanda: scrivi nome, cognome e codice fiscale e molti campi si riempiono da soli.',
+          'Il Consiglio Direttivo esamina la domanda e ti risponde per email.',
+          'Quando la domanda è accolta versi la quota di 20 € per anno solare e ricevi la ricevuta.'],
+      b: 'Compila la domanda da socio', u: 'diventa-socio/?tipo=socio'
+    },
+    'Fare volontariato': {
+      t: 'Per fare il volontario non paghi nessuna quota.',
+      s: ['Compila il modulo online: scrivi nome, cognome e codice fiscale e molti campi si riempiono da soli.',
+          'Indica in cosa vuoi dare una mano: eventi e sagre, laboratori, sentieri e ambiente, comunicazione.',
+          'Ti iscriviamo nel registro dei volontari e sei assicurato durante le attività. Puoi anche diventare socio con lo stesso modulo.'],
+      b: 'Compila il modulo da volontario', u: 'diventa-socio/?tipo=volontario'
+    }
+  };
+  function upd() {
+    const p = P[sel.value];
+    if (!p) { box.hidden = true; lbl.textContent = 'Messaggio'; return; }
+    document.getElementById('formHowT').textContent = p.t;
+    document.getElementById('formHowSteps').innerHTML = p.s.map(x => '<li>' + x + '</li>').join('');
+    const b = document.getElementById('formHowBtn'); b.textContent = p.b; b.href = p.u;
+    lbl.textContent = 'La tua domanda (facoltativa: per iscriverti usa il pulsante qui sopra)';
+    box.hidden = false;
+  }
+  sel.addEventListener('change', upd); upd();
+})();
