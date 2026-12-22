@@ -90,8 +90,8 @@
   <canvas class="hero__leaves" id="leaves" aria-hidden="true"></canvas>
 
   <div class="hero__content">
-    <a class="hero__news reveal" href="#calendario"><span class="hero__news-dot" aria-hidden="true">📅</span> <span id="heroNewsTxt">È uscito il Calendario 2027: gratis nel borgo</span> <span aria-hidden="true">→</span></a>
-    <script>if(new Date()>=new Date("2027-02-01T00:00:00"))document.getElementById("heroNewsTxt").textContent="Calendario 2027: scaricalo gratis";</script>
+    <a class="hero__news reveal" href="#calendario"><span class="hero__news-dot" aria-hidden="true">📅</span> <span id="heroNewsTxt">Calendario 2027: prossima distribuzione il 24 dicembre</span> <span aria-hidden="true">→</span></a>
+    <script>(function(){var n=new Date(),t=document.getElementById("heroNewsTxt");if(n>=new Date("2027-02-01T00:00:00"))t.textContent="Calendario 2027: scaricalo gratis";else if(n>=new Date("2026-12-24T00:00:00"))t.textContent="Calendario 2027: in distribuzione fino a fine gennaio";})();</script>
     <p class="eyebrow reveal">Associazione di Promozione Sociale · Salza Irpina (AV)</p>
     <h1 class="hero__title reveal">
       <span>Le radici</span>
@@ -374,14 +374,16 @@
 
     <div class="events__list" id="eventsList">
       <article class="event event--cal reveal" data-cat="nostri" id="evCal27">
-        <div class="event__date"><span>Dal 24</span><strong>dic</strong></div>
+        <div class="event__date"><span>Giovedì</span><strong>24 dic</strong></div>
         <div class="event__body">
           <span class="tag tag--us">Bosco Vivo</span>
-          <h3>È uscito il Calendario 2027 di Bosco Vivo</h3>
-          <p>La nostra storia in dodici mesi. In distribuzione nel borgo, in piazza Michele Capozzi, fino a fine gennaio: basta chiederlo. È gratuito.</p>
+          <h3>Calendario 2027: prossima distribuzione il 24 dicembre</h3>
+          <p>La nostra storia in dodici mesi. Lo distribuiamo nel borgo, in piazza Michele Capozzi, dal 24 dicembre a fine gennaio: basta chiederlo. È gratuito.</p>
         </div>
         <a class="event__cta" href="#calendario">Scopri</a>
-        <script>(function(){if(new Date()<new Date("2027-02-01T00:00:00"))return;var e=document.getElementById("evCal27");e.querySelector(".event__date").innerHTML="<span>Ora</span><strong>gratis</strong>";e.querySelector("p").textContent="La nostra storia in dodici mesi: scaricalo gratis dal sito, oppure chiedi la copia stampata spedita a casa.";e.querySelector(".event__cta").textContent="Scarica";})();</script>
+        <script>(function(){var n=new Date(),e=document.getElementById("evCal27"),d=e.querySelector(".event__date"),h=e.querySelector("h3"),p=e.querySelector("p"),c=e.querySelector(".event__cta");
+if(n>=new Date("2027-02-01T00:00:00")){d.innerHTML="<span>Ora</span><strong>gratis</strong>";h.textContent="Calendario 2027: scaricalo gratis";p.textContent="La nostra storia in dodici mesi: scaricalo gratis dal sito, oppure chiedi la copia stampata spedita a casa.";c.textContent="Scarica";}
+else if(n>=new Date("2026-12-24T00:00:00")){d.innerHTML="<span>Fino al</span><strong>31 gen</strong>";h.textContent="Calendario 2027: in distribuzione fino a fine gennaio";p.textContent="La nostra storia in dodici mesi. Lo trovi nel borgo, in piazza Michele Capozzi, e dai componenti del Consiglio Direttivo: basta chiederlo. È gratuito.";}})();</script>
       </article>
       <article class="event event--todo reveal" data-cat="nostri">
         <div class="event__date"><span>Entro</span><strong>30 giu</strong></div>
