@@ -405,14 +405,14 @@
       t: 'Diventare socio è semplice: fai tutto online, in pochi minuti.',
       s: ['Compila la domanda: scrivi nome, cognome e codice fiscale e molti campi si riempiono da soli.',
           'Il Consiglio Direttivo esamina la domanda e ti risponde per email.',
-          'Quando la domanda è accolta versi la quota di 20 € per anno solare e ricevi la ricevuta.'],
+          'Quando la domanda è accolta versi la quota di 20 € per anno solare e ricevi la ricevuta. Se entri a dicembre, la quota vale anche per tutto l\'anno dopo.'],
       b: 'Compila la domanda da socio', u: 'diventa-socio/?tipo=socio'
     },
     'Fare volontariato': {
       t: 'Per fare il volontario non paghi nessuna quota.',
       s: ['Compila il modulo online: scrivi nome, cognome e codice fiscale e molti campi si riempiono da soli.',
           'Indica in cosa vuoi dare una mano: eventi e sagre, laboratori, sentieri e ambiente, comunicazione.',
-          'Ti iscriviamo nel registro dei volontari e sei assicurato durante le attività. Puoi anche diventare socio con lo stesso modulo.'],
+          'Ti iscriviamo nel registro dei volontari: inizi le attività dopo l\'iscrizione e l\'attivazione dell\'assicurazione. Puoi anche diventare socio con lo stesso modulo.'],
       b: 'Compila il modulo da volontario', u: 'diventa-socio/?tipo=volontario'
     }
   };
