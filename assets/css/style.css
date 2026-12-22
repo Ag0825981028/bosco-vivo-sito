@@ -693,3 +693,15 @@ h1,h2,h3{hyphens:manual;-webkit-hyphens:manual}
 .docv__pages figure{margin:0;background:#fff;border:1px solid #e4dcc6;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(20,50,30,.4)}
 .docv__pages img{display:block;width:100%;height:auto}
 .docv__pages figcaption{font-size:.85rem;color:var(--muted);padding:.4rem .8rem;border-top:1px solid #eee6d3}
+/* Email e PEC sempre intere su una riga */
+a[href^="mailto:"]{overflow-wrap:normal;word-break:normal;white-space:nowrap}
+@media (max-width:600px){
+  a[href^="mailto:"]{font-size:min(1em,5vw)}
+  .footer__grid{grid-template-columns:1fr;gap:1.5rem}
+  .footer__grid>div:first-child{grid-column:auto}
+  .a11y-bar{right:8px;overflow:hidden}
+  .totop{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+/* testo grande: i riquadri in griglia o in fila si restringono invece di uscire dallo schermo */
+:where(main) :where(div,article,section,aside,header,footer,ul,ol,li,dl,dd,dt,figure,figcaption,p,span,h2,h3,h4,a,b,strong){min-width:0}
+.tr-badge,.tp-note{white-space:normal;max-width:100%}
