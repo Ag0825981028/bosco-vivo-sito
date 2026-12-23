@@ -91,7 +91,7 @@
 
   <div class="hero__content">
     <a class="hero__news reveal" href="#calendario"><span class="hero__news-dot" aria-hidden="true">📅</span> <span id="heroNewsTxt">Calendario 2027: prossima distribuzione giovedì 24 dicembre</span> <span aria-hidden="true">→</span></a>
-    <script>window.BV_CAL27=(function(){var D=["2026-12-24","2026-12-27","2027-01-03","2027-01-10","2027-01-17","2027-01-24","2027-01-31"],M=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"],G=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"],n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());for(var i=0;i<D.length;i++){var p=D[i].split("-"),d=new Date(+p[0],p[1]-1,+p[2]);if(d>=t)return{oggi:d.getTime()===t.getTime(),g:G[d.getDay()],n:d.getDate(),m:M[d.getMonth()]};}return null;})();</script><script>(function(){var t=document.getElementById("heroNewsTxt"),c=window.BV_CAL27;if(new Date()>=new Date("2027-02-01T00:00:00"))t.textContent="Calendario 2027: scaricalo gratis";else if(c)t.textContent=c.oggi?"Calendario 2027: oggi si distribuisce in piazza":"Calendario 2027: prossima distribuzione "+c.g+" "+c.n+" "+c.m;})();</script>
+    <script>window.BV_CAL27=(function(){var D=["2026-12-24","2026-12-27","2027-01-03","2027-01-10","2027-01-17","2027-01-24","2027-01-31"],M=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"],G=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"],n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),F=t>=new Date(2026,11,25)&&t<new Date(2027,0,7);if(F)return{feste:true};for(var i=0;i<D.length;i++){var p=D[i].split("-"),d=new Date(+p[0],p[1]-1,+p[2]);if(d>=t)return{oggi:d.getTime()===t.getTime(),g:G[d.getDay()],n:d.getDate(),m:M[d.getMonth()]};}return null;})();</script><script>(function(){var t=document.getElementById("heroNewsTxt"),c=window.BV_CAL27;if(new Date()>=new Date("2027-02-01T00:00:00"))t.textContent="Calendario 2027: scaricalo gratis";else if(c&&c.feste)t.textContent="Calendario 2027: in piazza durante le feste e ogni domenica";else if(c)t.textContent=c.oggi?"Calendario 2027: oggi si distribuisce in piazza":"Calendario 2027: prossima distribuzione "+c.g+" "+c.n+" "+c.m;})();</script>
     <p class="eyebrow reveal">Associazione di Promozione Sociale · Salza Irpina (AV)</p>
     <h1 class="hero__title reveal">
       <span>Le radici</span>
@@ -112,11 +112,11 @@
   <script>(function(){var s=document.currentScript.parentNode;if(new Date()>=new Date(s.dataset.from+"T00:00:00"))s.classList.add("is-download");})();</script>
   <div class="wrap cal27__in">
     <div class="cal27__txt reveal">
-      <p class="cal27__kick"><span class="cal27__dl-soon">Il 24 dicembre e ogni domenica fino a fine gennaio</span><span class="cal27__dl-now">Ora si scarica gratis</span></p>
+      <p class="cal27__kick"><span class="cal27__dl-soon">Durante le feste e ogni domenica fino al 31 gennaio</span><span class="cal27__dl-now">Ora si scarica gratis</span></p>
       <h2 id="cal27-title">La <em>nostra storia</em>, appesa al muro di casa</h2>
       <p class="cal27__lead">È arrivato il <b>Calendario 2027 di Bosco Vivo</b>. Dentro ci siamo noi: le feste che aspettiamo tutto l'anno, le foto dei nostri nonni, la ferrovia, il sale, la Banda, le storie che si raccontano in piazza. Dodici mesi per ricordarci da dove veniamo, e che questa storia riguarda tutti noi.</p>
       <ul class="cal27__info">
-        <li class="cal27__dl-soon"><span aria-hidden="true">📅</span><div><b>Giovedì 24 dicembre e poi ogni domenica fino al 31 gennaio 2027</b>è in distribuzione nel borgo: 27 dicembre, 3, 10, 17, 24 e 31 gennaio. Basta chiederlo.</div></li>
+        <li class="cal27__dl-soon"><span aria-hidden="true">📅</span><div><b>Dal 24 dicembre, durante tutte le feste e ogni domenica fino al 31 gennaio 2027</b>è in distribuzione nel borgo. Basta chiederlo.</div></li>
         <li class="cal27__dl-soon"><span aria-hidden="true">📍</span><div><b>In piazza Michele Capozzi</b>e chiedendolo in ogni momento ai componenti del Consiglio Direttivo.</div></li>
         <li><span aria-hidden="true">🎁</span><div><b>È gratuito</b>ma se vuoi lasciarci un piccolo pensiero, non ci dispiace: ci aiuta a fare ancora di più per Salza.</div></li>
       </ul>
@@ -383,7 +383,8 @@
         <a class="event__cta" href="#calendario">Scopri</a>
         <script>(function(){var n=new Date(),e=document.getElementById("evCal27"),d=e.querySelector(".event__date"),h=e.querySelector("h3"),p=e.querySelector("p"),c=e.querySelector(".event__cta"),k=window.BV_CAL27;
 if(n>=new Date("2027-02-01T00:00:00")){d.innerHTML="<span>Ora</span><strong>gratis</strong>";h.textContent="Calendario 2027: scaricalo gratis";p.textContent="La nostra storia in dodici mesi: scaricalo gratis dal sito, oppure chiedi la copia stampata spedita a casa.";c.textContent="Scarica";}
-else if(k){var g=k.g.charAt(0).toUpperCase()+k.g.slice(1);d.innerHTML="<span>"+(k.oggi?"Oggi":g)+"</span><strong>"+k.n+" "+k.m.slice(0,3)+"</strong>";h.textContent=k.oggi?"Calendario 2027: oggi la distribuzione in piazza":"Calendario 2027: prossima distribuzione "+k.g+" "+k.n+" "+k.m;}})();</script>
+else if(k&&k.feste){d.innerHTML="<span>Fino al</span><strong>31 gen</strong>";h.textContent="Calendario 2027: in piazza durante le feste e ogni domenica";p.textContent="La nostra storia in dodici mesi. Lo distribuiamo in piazza Michele Capozzi durante tutte le feste e ogni domenica fino al 31 gennaio: basta chiederlo. Lo hanno anche i componenti del Consiglio Direttivo. È gratuito. Dal 1° febbraio lo puoi scaricare online, gratis.";}
+else if(k){var g=k.g.charAt(0).toUpperCase()+k.g.slice(1);d.innerHTML="<span>"+(k.oggi?"Oggi":g)+"</span><strong>"+k.n+" "+k.m.slice(0,3)+"</strong>";h.textContent=k.oggi?"Calendario 2027: oggi la distribuzione in piazza":"Calendario 2027: prossima distribuzione "+k.g+" "+k.n+" "+k.m;if(n>=new Date("2027-01-07T00:00:00"))p.textContent="La nostra storia in dodici mesi. Lo distribuiamo in piazza Michele Capozzi ogni domenica fino al 31 gennaio: basta chiederlo. Lo hanno anche i componenti del Consiglio Direttivo. È gratuito. Dal 1° febbraio lo puoi scaricare online, gratis.";}})();</script>
       </article>
       <article class="event event--todo reveal" data-cat="nostri">
         <div class="event__date"><span>Entro</span><strong>30 giu</strong></div>
