@@ -705,3 +705,10 @@ a[href^="mailto:"]{overflow-wrap:normal;word-break:normal;white-space:nowrap}
 /* testo grande: i riquadri in griglia o in fila si restringono invece di uscire dallo schermo */
 :where(main) :where(div,article,section,aside,header,footer,ul,ol,li,dl,dd,dt,figure,figcaption,p,span,h2,h3,h4,a,b,strong){min-width:0}
 .tr-badge,.tp-note{white-space:normal;max-width:100%}
+/* Video del calendario */
+.cal27__video{position:relative;display:flex;align-items:center;gap:2.5rem;margin-top:3rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.18)}
+.cal27__video video{width:min(320px,100%);height:auto;aspect-ratio:9/16;border-radius:18px;background:#0f2a1a;box-shadow:0 24px 50px -20px rgba(0,0,0,.6);flex:0 0 auto}
+.cal27__vid-txt h3{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.2rem);color:#fff;margin:0 0 .8rem}
+.cal27__vid-txt p{margin:0 0 .8rem;max-width:34rem;line-height:1.6}
+.cal27__vid-src{font-size:.92rem;opacity:.85}
+@media (max-width:760px){.cal27__video{flex-direction:column;text-align:center;gap:1.5rem}.cal27__video video{width:min(300px,86vw)}.cal27__vid-txt p{margin-inline:auto}}
